@@ -1,0 +1,4705 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+index.html
+package.json
+postcss.config.cjs
+src/App.jsx
+src/assets/Ucatolica.png
+src/components/admin/ActividadReciente.jsx
+src/components/admin/ModalAsignarRol.jsx
+src/components/admin/StatsCard.jsx
+src/components/admin/TablaUsuarios.jsx
+src/components/admin/TablaUsuariosPendientes.jsx
+src/components/dashboard/Header.jsx
+src/components/dashboard/Sidebar.jsx
+src/components/dashboard/StatCard.jsx
+src/components/dashboard/TablaRubricas.jsx
+src/components/estudiante/DesempenoPorCurso.jsx
+src/components/estudiante/DetalleEvaluacion.jsx
+src/components/estudiante/DetalleRubricaEstudiante.jsx
+src/components/estudiante/EvaluacionesRecientes.jsx
+src/components/estudiante/ProximasEvaluaciones.jsx
+src/components/estudiante/ResumenAcademico.jsx
+src/components/Login.jsx
+src/components/RegistroExitoso.jsx
+src/components/rubrica/BancoPreguntas.jsx
+src/components/rubrica/CategoriaAccordion.jsx
+src/components/rubrica/ModalPlantillas.jsx
+src/components/rubrica/ModalVistaPrevia.jsx
+src/components/rubrica/PanelConfiguracion.jsx
+src/components/rubrica/PreguntaCard.jsx
+src/components/rubrica/RubricaPreview.jsx
+src/data/bancoPreguntasMock.js
+src/data/estudiantesMock.js
+src/data/plantillasMock.js
+src/data/usuariosMock.js
+src/index.css
+src/main.jsx
+src/pages/CrearRubrica.jsx
+src/pages/DashboardAdmin.jsx
+src/pages/DashboardDocente.jsx
+src/pages/FormularioCalificacion.jsx
+src/pages/PortalEstudiante.jsx
+src/pages/Registro.jsx
+src/utils/pdfGenerator.js
+tailwind.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rubricas Login</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "rubricas-login",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.3",
+    "lucide-react": "^0.553.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.9.6"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^4.0.3",
+    "autoprefixer": "^10.4.22",
+    "eslint": "^8.45.0",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.18",
+    "vite": "^4.4.5"
+  }
+}
+</file>
+
+<file path="postcss.config.cjs">
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+</file>
+
+<file path="src/App.jsx">
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./components/Login";
+import Registro from "./pages/Registro";
+import RegistroExitoso from "./pages/RegistroExitoso";
+import DashboardDocente from "./pages/DashboardDocente";
+import CrearRubrica from "./pages/CrearRubrica";
+import FormularioCalificacion from "./pages/FormularioCalificacion";
+import PortalEstudiante from "./pages/PortalEstudiante";
+import DashboardAdmin from "./pages/DashboardAdmin";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/registro" element={<Registro />} />
+        <Route path="/registro-exitoso" element={<RegistroExitoso />} />
+        <Route path="/dashboard" element={<DashboardDocente />} />
+        <Route path="/crear-rubrica" element={<CrearRubrica />} />
+        <Route path="/calificar" element={<FormularioCalificacion />} />
+        <Route path="/portal-estudiante" element={<PortalEstudiante />} />
+        <Route path="/admin" element={<DashboardAdmin />} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+</file>
+
+<file path="src/components/admin/ActividadReciente.jsx">
+import React from "react";
+import { actividadesRecientes } from "../../data/usuariosMock";
+
+export default function ActividadReciente() {
+  return (
+    <div className="bg-white rounded-lg shadow p-6">
+      <h2 className="text-xl font-bold text-gray-800 mb-4">
+        📈 Actividad Reciente
+      </h2>
+
+      <div className="space-y-3">
+        {actividadesRecientes.map((actividad) => (
+          <div
+            key={actividad.id}
+            className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <span className="text-2xl flex-shrink-0">{actividad.icono}</span>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm text-gray-800">
+                <span className="font-semibold">{actividad.usuario}</span>{" "}
+                {actividad.accion}
+              </p>
+              <p className="text-xs text-gray-600 mt-1">{actividad.detalle}</p>
+              <p className="text-xs text-gray-500 mt-1">{actividad.fecha}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/admin/ModalAsignarRol.jsx">
+import React, { useState } from "react";
+import { X, UserCheck } from "lucide-react";
+
+export default function ModalAsignarRol({ usuario, onClose, onAsignar }) {
+  const [rol, setRol] = useState("");
+  const [datosAdicionales, setDatosAdicionales] = useState({
+    especialidad: "",
+    codigo: "",
+    programa: "",
+    semestre: "",
+  });
+
+  const handleAsignar = () => {
+    if (!rol) {
+      alert("⚠️ Debes seleccionar un rol");
+      return;
+    }
+
+    if (rol === "docente" && !datosAdicionales.especialidad) {
+      alert("⚠️ Debes ingresar la especialidad del docente");
+      return;
+    }
+
+    if (rol === "estudiante" && (!datosAdicionales.codigo || !datosAdicionales.programa)) {
+      alert("⚠️ Debes completar los datos del estudiante");
+      return;
+    }
+
+    onAsignar(usuario.id, rol, datosAdicionales);
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-2xl w-full max-w-2xl">
+        {/* Header */}
+        <div className="bg-[#003366] text-white px-6 py-4 flex items-center justify-between rounded-t-lg">
+          <div className="flex items-center space-x-3">
+            <UserCheck className="w-6 h-6" />
+            <h2 className="text-xl font-bold">Asignar Rol a Usuario</h2>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Contenido */}
+        <div className="p-6">
+          {/* Información del usuario */}
+          <div className="bg-gray-50 rounded-lg p-4 mb-6">
+            <h3 className="font-semibold text-gray-800 mb-2">Información del Usuario</h3>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <span className="text-gray-600">Nombre:</span>
+                <p className="font-medium">{usuario.nombre}</p>
+              </div>
+              <div>
+                <span className="text-gray-600">Email:</span>
+                <p className="font-medium">{usuario.email}</p>
+              </div>
+              <div>
+                <span className="text-gray-600">Documento:</span>
+                <p className="font-medium">{usuario.documento}</p>
+              </div>
+              <div>
+                <span className="text-gray-600">Fecha de Registro:</span>
+                <p className="font-medium">{usuario.fechaRegistro}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Selección de rol */}
+          <div className="mb-6">
+            <label className="block text-sm font-semibold text-gray-700 mb-3">
+              Selecciona el rol del usuario:
+            </label>
+            <div className="grid grid-cols-2 gap-4">
+              <button
+                onClick={() => setRol("docente")}
+                className={`p-4 border-2 rounded-lg transition-all ${
+                  rol === "docente"
+                    ? "border-blue-600 bg-blue-50"
+                    : "border-gray-300 hover:border-blue-400"
+                }`}
+              >
+                <div className="text-center">
+                  <span className="text-4xl mb-2 block">👨‍🏫</span>
+                  <p className="font-semibold text-gray-800">Docente</p>
+                  <p className="text-xs text-gray-600 mt-1">
+                    Puede crear y gestionar rúbricas
+                  </p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => setRol("estudiante")}
+                className={`p-4 border-2 rounded-lg transition-all ${
+                  rol === "estudiante"
+                    ? "border-blue-600 bg-blue-50"
+                    : "border-gray-300 hover:border-blue-400"
+                }`}
+              >
+                <div className="text-center">
+                  <span className="text-4xl mb-2 block">👨‍🎓</span>
+                  <p className="font-semibold text-gray-800">Estudiante</p>
+                  <p className="text-xs text-gray-600 mt-1">
+                    Puede consultar sus evaluaciones
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          {/* Campos adicionales según el rol */}
+          {rol === "docente" && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h4 className="font-semibold text-gray-800 mb-3">
+                Datos del Docente
+              </h4>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Especialidad *
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ej: Ingeniería de Software"
+                  value={datosAdicionales.especialidad}
+                  onChange={(e) =>
+                    setDatosAdicionales({
+                      ...datosAdicionales,
+                      especialidad: e.target.value,
+                    })
+                  }
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+          )}
+
+          {rol === "estudiante" && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h4 className="font-semibold text-gray-800 mb-3">
+                Datos del Estudiante
+              </h4>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Código Estudiantil *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ej: 2020114001"
+                    value={datosAdicionales.codigo}
+                    onChange={(e) =>
+                      setDatosAdicionales({
+                        ...datosAdicionales,
+                        codigo: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Programa *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ej: Ingeniería de Sistemas"
+                    value={datosAdicionales.programa}
+                    onChange={(e) =>
+                      setDatosAdicionales({
+                        ...datosAdicionales,
+                        programa: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Semestre
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="10"
+                    placeholder="Ej: 8"
+                    value={datosAdicionales.semestre}
+                    onChange={(e) =>
+                      setDatosAdicionales({
+                        ...datosAdicionales,
+                        semestre: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="bg-gray-100 px-6 py-4 flex justify-end space-x-3 border-t rounded-b-lg">
+          <button
+            onClick={onClose}
+            className="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors font-medium"
+          >
+            Cancelar
+          </button>
+          <button
+            onClick={handleAsignar}
+            className="flex items-center space-x-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+          >
+            <UserCheck className="w-4 h-4" />
+            <span>Asignar Rol</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/admin/StatsCard.jsx">
+import React from "react";
+
+export default function StatsCard({ icon: Icon, numero, texto, color, subTexto }) {
+  const colorClasses = {
+    azul: "bg-blue-500",
+    verde: "bg-green-500",
+    naranja: "bg-orange-500",
+    morado: "bg-purple-500",
+  };
+
+  return (
+    <div className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+      <div className="flex items-center justify-between">
+        <div className="flex-1">
+          <p className="text-gray-600 text-sm font-medium mb-2">{texto}</p>
+          <p className="text-4xl font-bold text-gray-800">{numero}</p>
+          {subTexto && (
+            <p className="text-xs text-gray-500 mt-2">{subTexto}</p>
+          )}
+        </div>
+        <div className={`${colorClasses[color]} p-4 rounded-full`}>
+          <Icon className="w-8 h-8 text-white" />
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/admin/TablaUsuarios.jsx">
+import React, { useState } from "react";
+import { Users, GraduationCap, Search, Edit, Ban, CheckCircle } from "lucide-react";
+import { docentes, estudiantes } from "../../data/usuariosMock";
+
+export default function TablaUsuarios() {
+  const [tipoUsuario, setTipoUsuario] = useState("docentes");
+  const [busqueda, setBusqueda] = useState("");
+
+  const usuariosActuales = tipoUsuario === "docentes" ? docentes : estudiantes;
+
+  const usuariosFiltrados = usuariosActuales.filter((usuario) =>
+    usuario.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
+    usuario.email.toLowerCase().includes(busqueda.toLowerCase())
+  );
+
+  const handleCambiarEstado = (usuario) => {
+    const nuevoEstado = usuario.estado === "Activo" ? "Inactivo" : "Activo";
+    console.log(`Cambiando estado de ${usuario.nombre} a ${nuevoEstado}`);
+    alert(`✅ Estado cambiado a ${nuevoEstado}`);
+  };
+
+  const handleEditar = (usuario) => {
+    console.log("Editando usuario:", usuario);
+    alert(`Editando: ${usuario.nombre}`);
+  };
+
+  return (
+    <div className="bg-white rounded-lg shadow p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-xl font-bold text-gray-800">
+          👥 Gestión de Usuarios
+        </h2>
+
+        {/* Tabs */}
+        <div className="flex space-x-2">
+          <button
+            onClick={() => setTipoUsuario("docentes")}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
+              tipoUsuario === "docentes"
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            }`}
+          >
+            <Users className="w-4 h-4" />
+            <span>Docentes</span>
+          </button>
+          <button
+            onClick={() => setTipoUsuario("estudiantes")}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
+              tipoUsuario === "estudiantes"
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            }`}
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>Estudiantes</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Buscador */}
+      <div className="mb-4">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <input
+            type="text"
+            placeholder={`Buscar ${tipoUsuario}...`}
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      {/* Tabla */}
+      <div className="overflow-x-auto">
+        {tipoUsuario === "docentes" ? (
+          <table className="w-full">
+            <thead className="bg-gray-50 border-b">
+              <tr className="text-left text-sm text-gray-600">
+                <th className="pb-3 px-4">Nombre</th>
+                <th className="pb-3 px-4">Email</th>
+                <th className="pb-3 px-4">Especialidad</th>
+                <th className="pb-3 px-4">Rúbricas</th>
+                <th className="pb-3 px-4">Estado</th>
+                <th className="pb-3 px-4">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {usuariosFiltrados.map((docente) => (
+                <tr key={docente.id} className="border-b hover:bg-gray-50">
+                  <td className="py-3 px-4 text-sm font-medium">
+                    {docente.nombre}
+                  </td>
+                  <td className="py-3 px-4 text-sm text-gray-600">
+                    {docente.email}
+                  </td>
+                  <td className="py-3 px-4 text-sm text-gray-600">
+                    {docente.especialidad}
+                  </td>
+                  <td className="py-3 px-4 text-sm text-gray-600">
+                    {docente.rubricasCreadas}
+                  </td>
+                  <td className="py-3 px-4">
+                    <span className={`${
+                      docente.estado === "Activo"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-red-100 text-red-700"
+                    } text-xs px-3 py-1 rounded-full`}>
+                      {docente.estado}
+                    </span>
+                  </td>
+                  <td className="py-3 px-4">
+                    <div className="flex space-x-2">
+                      <button
+                        onClick={() => handleEditar(docente)}
+                        className="text-blue-600 hover:text-blue-800 p-1"
+                        title="Editar"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleCambiarEstado(docente)}
+                        className={`${
+                          docente.estado === "Activo"
+                            ? "text-red-600 hover:text-red-800"
+                            : "text-green-600 hover:text-green-800"
+                        } p-1`}
+                        title={docente.estado === "Activo" ? "Desactivar" : "Activar"}
+                      >
+                        {docente.estado === "Activo" ? (
+                          <Ban className="w-4 h-4" />
+                        ) : (
+                          <CheckCircle className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <table className="w-full">
+            <thead className="bg-gray-50 border-b">
+              <tr className="text-left text-sm text-gray-600">
+                <th className="pb-3 px-4">Nombre</th>
+                <th className="pb-3 px-4">Código</th>
+                <th className="pb-3 px-4">Programa</th>
+                <th className="pb-3 px-4">Promedio</th>
+                <th className="pb-3 px-4">Estado</th>
+                <th className="pb-3 px-4">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {usuariosFiltrados.map((estudiante) => (
+                <tr key={estudiante.id} className="border-b hover:bg-gray-50">
+                  <td className="py-3 px-4 text-sm font-medium">
+                    {estudiante.nombre}
+                  </td>
+                  <td className="py-3 px-4 text-sm text-gray-600">
+                    {estudiante.codigo}
+                  </td>
+                  <td className="py-3 px-4 text-sm text-gray-600">
+                    {estudiante.programa}
+                  </td>
+                  <td className="py-3 px-4 text-sm font-semibold text-blue-600">
+                    {estudiante.promedio}
+                  </td>
+                  <td className="py-3 px-4">
+                    <span className={`${
+                      estudiante.estado === "Activo"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-red-100 text-red-700"
+                    } text-xs px-3 py-1 rounded-full`}>
+                      {estudiante.estado}
+                    </span>
+                  </td>
+                  <td className="py-3 px-4">
+                    <div className="flex space-x-2">
+                      <button
+                        onClick={() => handleEditar(estudiante)}
+                        className="text-blue-600 hover:text-blue-800 p-1"
+                        title="Editar"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleCambiarEstado(estudiante)}
+                        className={`${
+                          estudiante.estado === "Activo"
+                            ? "text-red-600 hover:text-red-800"
+                            : "text-green-600 hover:text-green-800"
+                        } p-1`}
+                        title={estudiante.estado === "Activo" ? "Desactivar" : "Activar"}
+                      >
+                        {estudiante.estado === "Activo" ? (
+                          <Ban className="w-4 h-4" />
+                        ) : (
+                          <CheckCircle className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      {usuariosFiltrados.length === 0 && (
+        <div className="text-center py-8">
+          <p className="text-gray-500">No se encontraron resultados</p>
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/admin/TablaUsuariosPendientes.jsx">
+import React, { useState } from "react";
+import { UserPlus, Clock } from "lucide-react";
+import { usuariosPendientes } from "../../data/usuariosMock";
+import ModalAsignarRol from "./ModalAsignarRol";
+
+export default function TablaUsuariosPendientes() {
+  const [usuarios, setUsuarios] = useState(usuariosPendientes);
+  const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
+  const [mostrarModal, setMostrarModal] = useState(false);
+
+  const handleAsignarRol = (usuarioId, rol, datosAdicionales) => {
+    console.log("Asignando rol:", {
+      usuarioId,
+      rol,
+      datosAdicionales,
+    });
+
+    // Filtrar el usuario de la lista de pendientes
+    setUsuarios(usuarios.filter((u) => u.id !== usuarioId));
+
+    alert(`✅ Rol de ${rol} asignado exitosamente`);
+  };
+
+  const handleAbrirModal = (usuario) => {
+    setUsuarioSeleccionado(usuario);
+    setMostrarModal(true);
+  };
+
+  return (
+    <>
+      <div className="bg-white rounded-lg shadow p-6">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-bold text-gray-800">
+            ⏳ Usuarios Pendientes de Asignación
+          </h2>
+          <span className="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
+            {usuarios.length} pendientes
+          </span>
+        </div>
+
+        {usuarios.length === 0 ? (
+          <div className="text-center py-8">
+            <Clock className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+            <p className="text-gray-500">No hay usuarios pendientes de asignación</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50 border-b">
+                <tr className="text-left text-sm text-gray-600">
+                  <th className="pb-3 px-4">Nombre</th>
+                  <th className="pb-3 px-4">Email</th>
+                  <th className="pb-3 px-4">Documento</th>
+                  <th className="pb-3 px-4">Fecha Registro</th>
+                  <th className="pb-3 px-4">Estado</th>
+                  <th className="pb-3 px-4">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {usuarios.map((usuario) => (
+                  <tr key={usuario.id} className="border-b hover:bg-gray-50">
+                    <td className="py-3 px-4 text-sm font-medium">
+                      {usuario.nombre}
+                    </td>
+                    <td className="py-3 px-4 text-sm text-gray-600">
+                      {usuario.email}
+                    </td>
+                    <td className="py-3 px-4 text-sm text-gray-600">
+                      {usuario.documento}
+                    </td>
+                    <td className="py-3 px-4 text-sm text-gray-600">
+                      {usuario.fechaRegistro}
+                    </td>
+                    <td className="py-3 px-4">
+                      <span className="bg-orange-100 text-orange-700 text-xs px-3 py-1 rounded-full">
+                        {usuario.estado}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4">
+                      <button
+                        onClick={() => handleAbrirModal(usuario)}
+                        className="flex items-center space-x-1 bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700 transition-colors text-xs"
+                      >
+                        <UserPlus className="w-3 h-3" />
+                        <span>Asignar Rol</span>
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {mostrarModal && (
+        <ModalAsignarRol
+          usuario={usuarioSeleccionado}
+          onClose={() => setMostrarModal(false)}
+          onAsignar={handleAsignarRol}
+        />
+      )}
+    </>
+  );
+}
+</file>
+
+<file path="src/components/dashboard/Header.jsx">
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { User, LogOut } from "lucide-react";
+import logo from "../../assets/Ucatolica.png";
+
+export default function Header() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate('/');
+  };
+
+  return (
+    <header className="bg-[#003366] text-white px-6 py-4 flex items-center justify-between shadow-lg">
+      {/* Logo y nombre universidad */}
+      <div className="flex items-center space-x-4">
+        <img src={logo} alt="Logo UCatólica" className="h-10" />
+        <span className="text-sm font-semibold uppercase">
+          Universidad Católica
+        </span>
+      </div>
+
+      {/* Título del sistema */}
+      <h1 className="text-xl font-bold text-yellow-400">
+        Sistema de Gestión de Rúbricas
+      </h1>
+
+      {/* Usuario y Cerrar Sesión */}
+      <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2">
+          <User className="w-5 h-5" />
+          <div className="text-right">
+            <p className="text-sm font-semibold">Prof. Carlos López</p>
+            <p className="text-xs text-gray-300">Docente</p>
+          </div>
+        </div>
+        <button
+          onClick={handleLogout}
+          className="flex items-center space-x-2 bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition-colors"
+        >
+          <LogOut className="w-4 h-4" />
+          <span className="text-sm font-medium">Salir</span>
+        </button>
+      </div>
+    </header>
+  );
+}
+</file>
+
+<file path="src/components/dashboard/Sidebar.jsx">
+import React from "react";
+import {
+  Home,
+  LayoutDashboard,
+  FileText,
+  Users,
+  ClipboardCheck,
+  Award,
+  BarChart3,
+  HelpCircle,
+  Settings,
+} from "lucide-react";
+
+export default function Sidebar() {
+  const menuItems = [
+    { icon: Home, label: "Inicio", active: false },
+    { icon: LayoutDashboard, label: "Dashboard", active: true },
+    { icon: FileText, label: "Rúbricas", active: false },
+    { icon: Users, label: "Grupos", active: false },
+    { icon: ClipboardCheck, label: "Evaluaciones", active: false },
+    { icon: Award, label: "Calificaciones", active: false },
+    { icon: BarChart3, label: "Reportes", active: false },
+    { icon: HelpCircle, label: "Banco de Preguntas", active: false },
+    { icon: Settings, label: "Configuración", active: false },
+  ];
+
+  return (
+    <aside className="bg-[#003366] text-white w-64 min-h-screen p-4">
+      <nav className="space-y-2">
+        {menuItems.map((item, index) => (
+          <button
+            key={index}
+            className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+              item.active
+                ? "bg-blue-700 text-white font-semibold"
+                : "hover:bg-blue-800 text-gray-300"
+            }`}
+          >
+            <item.icon className="w-5 h-5" />
+            <span className="text-sm">{item.label}</span>
+          </button>
+        ))}
+      </nav>
+    </aside>
+  );
+}
+</file>
+
+<file path="src/components/dashboard/StatCard.jsx">
+import React from "react";
+
+export default function StatCard({ icon: Icon, numero, texto, color }) {
+  const colorClasses = {
+    azul: "bg-[#003366] text-white",
+    verde: "bg-green-600 text-white",
+    azulClaro: "bg-blue-500 text-white",
+    naranja: "bg-orange-400 text-white",
+  };
+
+  return (
+    <div className={`${colorClasses[color]} rounded-lg p-6 shadow-lg`}>
+      <div className="flex items-center space-x-4">
+        <Icon className="w-10 h-10" />
+        <div>
+          <p className="text-3xl font-bold">{numero}</p>
+          <p className="text-sm mt-1 opacity-90">{texto}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/dashboard/TablaRubricas.jsx">
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Play, Edit, Trash2 } from "lucide-react";
+
+export default function TablaRubricas() {
+  const navigate = useNavigate();
+
+  const rubricasRecientes = [
+    {
+      id: "rub1",
+      nombre: "Evaluación TG 2025-1",
+      tipo: "Trabajo de Grado",
+      ultimaModificacion: "Hace 2 días",
+      estado: "Activa",
+      colorEstado: "bg-green-500",
+      estudiantesEvaluados: "2/5",
+    },
+    {
+      id: "rub2",
+      nombre: "Proyecto Integrador",
+      tipo: "Proyecto",
+      ultimaModificacion: "Hace 5 días",
+      estado: "Borrador",
+      colorEstado: "bg-orange-500",
+      estudiantesEvaluados: "0/5",
+    },
+  ];
+
+  return (
+    <div className="bg-white rounded-lg shadow p-6">
+      <h3 className="text-lg font-semibold mb-4">Mis Rúbricas Recientes</h3>
+
+      <table className="w-full">
+        <thead className="border-b">
+          <tr className="text-left text-sm text-gray-600">
+            <th className="pb-3">Nombre de Rúbrica</th>
+            <th className="pb-3">Tipo</th>
+            <th className="pb-3">Última modificación</th>
+            <th className="pb-3">Evaluados</th>
+            <th className="pb-3">Estado</th>
+            <th className="pb-3">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rubricasRecientes.map((rubrica) => (
+            <tr key={rubrica.id} className="border-b hover:bg-gray-50">
+              <td className="py-3 text-sm font-medium">{rubrica.nombre}</td>
+              <td className="py-3 text-sm text-gray-600">{rubrica.tipo}</td>
+              <td className="py-3 text-sm text-gray-600">
+                {rubrica.ultimaModificacion}
+              </td>
+              <td className="py-3 text-sm text-gray-600">
+                {rubrica.estudiantesEvaluados}
+              </td>
+              <td className="py-3">
+                <span
+                  className={`${rubrica.colorEstado} text-white text-xs px-3 py-1 rounded-full`}
+                >
+                  {rubrica.estado}
+                </span>
+              </td>
+              <td className="py-3">
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={() => navigate(`/rubrica/${rubrica.id}`)}
+                    className="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    title="Comenzar Evaluación"
+                  >
+                    <Play className="w-4 h-4" />
+                  </button>
+                  <button
+                    className="bg-gray-200 text-gray-700 p-2 rounded-lg hover:bg-gray-300 transition-colors"
+                    title="Editar"
+                  >
+                    <Edit className="w-4 h-4" />
+                  </button>
+                  <button
+                    className="bg-red-100 text-red-600 p-2 rounded-lg hover:bg-red-200 transition-colors"
+                    title="Eliminar"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/estudiante/DesempenoPorCurso.jsx">
+import React from "react";
+
+export default function DesempenoPorCurso() {
+  const cursos = [
+    { nombre: "Trabajo de Grado", nota: 4.5, porcentaje: 90 },
+    { nombre: "Proyecto Integrador", nota: 4.0, porcentaje: 80 },
+    { nombre: "Base de Datos II", nota: 3.8, porcentaje: 76 },
+  ];
+
+  const logros = [
+    { icon: "🏆", texto: "Excelencia Académica" },
+    { icon: "⭐", texto: "Evaluación Perfecta" },
+    { icon: "🟢", texto: "Constancia" },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Desempeño por Curso */}
+      <div className="bg-white rounded-lg shadow p-6">
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">
+          📈 Mi Desempeño por Curso
+        </h2>
+        <div className="space-y-4">
+          {cursos.map((curso, index) => (
+            <div key={index}>
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-sm font-medium text-gray-700">
+                  {curso.nombre}
+                </span>
+                <span className="text-sm font-bold text-blue-600">
+                  {curso.nota}/5.0
+                </span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-3">
+                <div
+                  className="bg-blue-600 h-3 rounded-full transition-all"
+                  style={{ width: `${curso.porcentaje}%` }}
+                ></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Logros Recientes */}
+      <div className="bg-white rounded-lg shadow p-6">
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">
+          🎯 Logros Recientes
+        </h2>
+        <div className="space-y-3">
+          {logros.map((logro, index) => (
+            <div
+              key={index}
+              className="flex items-center space-x-3 p-3 bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-lg"
+            >
+              <span className="text-3xl">{logro.icon}</span>
+              <span className="text-sm font-semibold text-gray-700">
+                {logro.texto}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/estudiante/DetalleEvaluacion.jsx">
+import React from "react";
+import { X, Download, TrendingUp } from "lucide-react";
+import { categorias } from "../../data/bancoPreguntasMock";
+
+export default function DetalleEvaluacion({ evaluacion, onClose }) {
+  // Datos simulados de la calificación (en producción vendrían de la BD)
+  const calificacionDetalle = {
+    nombreEstudiante: localStorage.getItem('userName') || 'Juan Pérez',
+    codigoEstudiante: localStorage.getItem('userCode') || '2020114001',
+    nombreEvaluador: "Prof. Carlos López",
+    fechaEvaluacion: "15/Oct/2025",
+    
+    // Calificaciones por pregunta
+    calificaciones: {
+      "p1": { nota: 4, observacion: "Excelente resumen, muy conciso y claro." },
+      "p2": { nota: 3, observacion: "Cumple con el límite de palabras." },
+      "p3": { nota: 3, observacion: "Palabras clave bien identificadas." },
+      "p4": { nota: 1, observacion: "Puede mejorar la contextualización." },
+      "p5": { nota: 2, observacion: "Buen análisis del impacto." },
+      "p6": { nota: 3, observacion: "Contexto adecuado." },
+      "p7": { nota: 5, observacion: "Excelentes antecedentes del problema." },
+      "p8": { nota: 5, observacion: "Objetivo general muy claro." },
+      "p9": { nota: 4, observacion: "Objetivos específicos bien alineados." },
+      "p10": { nota: 2, observacion: "Algunos verbos podrían ser más precisos." },
+    },
+    
+    notaFinal: evaluacion.notaNumerica,
+  };
+
+  // Obtener preguntas del banco (primeras 10 para el ejemplo)
+  const preguntasEvaluadas = [
+    { id: "p1", pregunta: "¿El resumen responde: Qué propone hacer? ¿Cómo? ¿Para qué?", puntajeMax: 4, categoria: "resumen" },
+    { id: "p2", pregunta: "¿El resumen es conciso y no excede las 250 palabras?", puntajeMax: 3, categoria: "resumen" },
+    { id: "p3", pregunta: "¿Incluye palabras clave relevantes al tema?", puntajeMax: 3, categoria: "resumen" },
+    { id: "p4", pregunta: "¿Las palabras claves se explican en el contexto económico del Tesauro de la UNESCO?", puntajeMax: 1, categoria: "introduccion" },
+    { id: "p5", pregunta: "¿Se establece el posible impacto económico, social, tecnológico, ambiental y cultural de los resultados?", puntajeMax: 2, categoria: "introduccion" },
+    { id: "p6", pregunta: "¿Se enmarca adecuadamente dentro de un contexto específico?", puntajeMax: 3, categoria: "introduccion" },
+    { id: "p7", pregunta: "¿Contiene una descripción clara de los antecedentes del problema?", puntajeMax: 5, categoria: "introduccion" },
+    { id: "p8", pregunta: "¿El objetivo general es claro, medible y alcanzable?", puntajeMax: 5, categoria: "objetivos" },
+    { id: "p9", pregunta: "¿Los objetivos específicos están alineados con el objetivo general?", puntajeMax: 4, categoria: "objetivos" },
+    { id: "p10", pregunta: "¿Se utilizan verbos en infinitivo correctamente?", puntajeMax: 2, categoria: "objetivos" },
+  ];
+
+  // Agrupar por categoría
+  const categoriaMap = {
+    "resumen": { nombre: "Resumen", icon: "📋" },
+    "introduccion": { nombre: "Introducción", icon: "🚀" },
+    "objetivos": { nombre: "Objetivos", icon: "🎯" },
+  };
+
+  const preguntasPorCategoria = preguntasEvaluadas.reduce((acc, pregunta) => {
+    if (!acc[pregunta.categoria]) {
+      acc[pregunta.categoria] = [];
+    }
+    acc[pregunta.categoria].push(pregunta);
+    return acc;
+  }, {});
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
+        {/* Header */}
+        <div className="bg-[#003366] text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-bold">{evaluacion.nombre}</h2>
+            <p className="text-sm text-gray-300 mt-1">{evaluacion.curso} • {evaluacion.fecha}</p>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Contenido */}
+        <div className="flex-1 overflow-y-auto p-6 bg-gray-50">
+          {/* Información del estudiante y nota */}
+          <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 mb-6 text-white">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm opacity-90">Estudiante</p>
+                <p className="text-2xl font-bold mt-1">{calificacionDetalle.nombreEstudiante}</p>
+                <p className="text-sm opacity-90 mt-1">Código: {calificacionDetalle.codigoEstudiante}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-sm opacity-90">Nota Final</p>
+                <p className="text-5xl font-bold mt-2">{calificacionDetalle.notaFinal.toFixed(1)}</p>
+                <div className="flex items-center justify-end mt-2 space-x-1">
+                  <TrendingUp className="w-4 h-4" />
+                  <span className="text-sm">/ 5.0</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-4 pt-4 border-t border-blue-400">
+              <div className="flex justify-between text-sm">
+                <span>Evaluador: {calificacionDetalle.nombreEvaluador}</span>
+                <span>Fecha: {calificacionDetalle.fechaEvaluacion}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Tabla de criterios evaluados */}
+          <div className="bg-white rounded-lg shadow p-6">
+            <h3 className="text-lg font-bold text-gray-800 mb-4">
+              📊 Detalle de Calificación por Criterios
+            </h3>
+
+            <div className="space-y-6">
+              {Object.entries(preguntasPorCategoria).map(([categoriaId, preguntas], catIndex) => {
+                const categoria = categoriaMap[categoriaId];
+                const totalCategoria = preguntas.reduce((sum, p) => 
+                  sum + (calificacionDetalle.calificaciones[p.id]?.nota || 0), 0
+                );
+                const maxCategoria = preguntas.reduce((sum, p) => sum + p.puntajeMax, 0);
+
+                return (
+                  <div key={categoriaId} className="border-2 border-gray-200 rounded-lg overflow-hidden">
+                    {/* Header de categoría */}
+                    <div className="bg-gradient-to-r from-blue-100 to-blue-50 px-4 py-3 flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <span className="text-2xl">{categoria.icon}</span>
+                        <div>
+                          <h4 className="font-bold text-gray-800">{categoria.nombre}</h4>
+                          <p className="text-xs text-gray-600">
+                            {preguntas.length} criterios evaluados
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-2xl font-bold text-blue-600">
+                          {totalCategoria.toFixed(1)} / {maxCategoria}
+                        </p>
+                        <p className="text-xs text-gray-600">puntos obtenidos</p>
+                      </div>
+                    </div>
+
+                    {/* Preguntas de la categoría */}
+                    <div className="divide-y divide-gray-200">
+                      {preguntas.map((pregunta, index) => {
+                        const calif = calificacionDetalle.calificaciones[pregunta.id];
+                        const porcentaje = (calif.nota / pregunta.puntajeMax) * 100;
+                        
+                        return (
+                          <div key={pregunta.id} className="p-4 hover:bg-gray-50">
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex-1">
+                                <p className="text-sm font-medium text-gray-800 mb-1">
+                                  {index + 1}. {pregunta.pregunta}
+                                </p>
+                              </div>
+                              <div className="ml-4 text-right flex-shrink-0">
+                                <div className="flex items-center space-x-2">
+                                  <span className={`text-lg font-bold ${
+                                    porcentaje >= 80 ? 'text-green-600' :
+                                    porcentaje >= 60 ? 'text-yellow-600' :
+                                    'text-red-600'
+                                  }`}>
+                                    {calif.nota.toFixed(1)}
+                                  </span>
+                                  <span className="text-sm text-gray-500">/ {pregunta.puntajeMax}</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Barra de progreso */}
+                            <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                              <div
+                                className={`h-2 rounded-full transition-all ${
+                                  porcentaje >= 80 ? 'bg-green-500' :
+                                  porcentaje >= 60 ? 'bg-yellow-500' :
+                                  'bg-red-500'
+                                }`}
+                                style={{ width: `${porcentaje}%` }}
+                              ></div>
+                            </div>
+
+                            {/* Observación del docente */}
+                            {calif.observacion && (
+                              <div className="mt-2 bg-blue-50 border-l-4 border-blue-500 p-3 rounded">
+                                <p className="text-xs font-semibold text-blue-900 mb-1">
+                                  💬 Observación del docente:
+                                </p>
+                                <p className="text-sm text-gray-700 italic">
+                                  "{calif.observacion}"
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="bg-gray-100 px-6 py-4 flex justify-between items-center border-t">
+          <button
+            onClick={onClose}
+            className="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors font-medium"
+          >
+            Cerrar
+          </button>
+          <button
+            onClick={() => window.print()}
+            className="flex items-center space-x-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+          >
+            <Download className="w-4 h-4" />
+            <span>Descargar PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/estudiante/DetalleRubricaEstudiante.jsx">
+import React from "react";
+import { X, Download, Printer } from "lucide-react";
+
+export default function DetalleRubricaEstudiante({ evaluacion, onClose }) {
+  const nombreEstudiante = localStorage.getItem('userName') || 'Juan Pérez';
+  const codigoEstudiante = localStorage.getItem('userCode') || '2020114001';
+
+  // Datos simulados de la calificación (en producción vendrían de la BD)
+  const rubricaCalificada = {
+    nombreEvaluador: "Prof. Carlos López",
+    fechaEvaluacion: "15/Oct/2025",
+    tituloTrabajo: "Sistema de Gestión de Rúbricas Académicas",
+    codigoPropuesta: "TG-2025-001",
+    
+    categorias: [
+      {
+        id: 1,
+        nombre: "FORMULACIÓN DEL PROYECTO",
+        color: "bg-yellow-100",
+        totalPuntos: 21,
+        criterios: [
+          {
+            pregunta: "El resumen responde a: ¿Qué se hizo?, ¿Por qué se hizo?, ¿Qué problema resolvió? ¿Cómo se resolvió? y ¿Qué se obtuvo?",
+            puntajeMax: 4,
+            calificacion: 4,
+            porcentaje: "3%",
+            observacion: "Excelente resumen, muy completo y claro.",
+          },
+          {
+            pregunta: "Planteamiento del problema. Identifica, cuantifica y caracteriza el problema que da origen a la investigación",
+            puntajeMax: 4,
+            calificacion: 3,
+            porcentaje: "3%",
+            observacion: "Buen planteamiento, puede profundizar más en la cuantificación.",
+          },
+          {
+            pregunta: "¿La pregunta está formulada claramente como respuesta al problema del proyecto de investigación formulado en el contexto institucional?",
+            puntajeMax: 3,
+            calificacion: 3,
+            porcentaje: "3%",
+            observacion: "Pregunta bien formulada.",
+          },
+        ],
+      },
+      {
+        id: 2,
+        nombre: "DESARROLLO DEL PROYECTO",
+        color: "bg-green-100",
+        totalPuntos: 20,
+        criterios: [
+          {
+            pregunta: "Los resultados presentados evidencian el cumplimiento de los objetivos",
+            puntajeMax: 5,
+            calificacion: 4,
+            porcentaje: "5%",
+            observacion: "Buenos resultados, algunos objetivos podrían estar mejor evidenciados.",
+          },
+          {
+            pregunta: "El aplicativo, plataforma, api, experimento computacional, metaanálisis, proyecto de TI, entre otros, evidencia el uso de técnicas, algoritmos, herramientas o metodologías",
+            puntajeMax: 3,
+            calificacion: 3,
+            porcentaje: "10%",
+            observacion: "Buen uso de las herramientas técnicas.",
+          },
+        ],
+      },
+      {
+        id: 3,
+        nombre: "EL DOCUMENTO",
+        color: "bg-blue-100",
+        totalPuntos: 13,
+        criterios: [
+          {
+            pregunta: "¿El documento se encuentra bien redactado, con un correcto uso de la puntuación y ortografía?",
+            puntajeMax: 3,
+            calificacion: 3,
+            porcentaje: "5%",
+            observacion: "Excelente redacción.",
+          },
+          {
+            pregunta: "¿El documento tiene la estructura y cumple con la normatividad bajo la norma NTC 1486?",
+            puntajeMax: 2,
+            calificacion: 2,
+            porcentaje: "5%",
+            observacion: "Cumple con la norma.",
+          },
+        ],
+      },
+    ],
+    
+    notaFinal: evaluacion.notaNumerica * 20,
+  };
+
+  const calcularTotalObtenido = () => {
+    return rubricaCalificada.categorias.reduce((total, cat) => 
+      total + cat.criterios.reduce((sum, crit) => sum + crit.calificacion, 0), 0
+    );
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-2xl w-full max-w-7xl max-h-[90vh] overflow-hidden flex flex-col">
+        {/* Header */}
+        <div className="bg-[#003366] text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-bold">Rúbrica de Evaluación</h2>
+            <p className="text-sm text-gray-300 mt-1">
+              {evaluacion.nombre} • {evaluacion.curso}
+            </p>
+          </div>
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={() => window.print()}
+              className="flex items-center space-x-2 bg-white text-[#003366] px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              <Printer className="w-4 h-4" />
+              <span className="text-sm font-medium">Imprimir</span>
+            </button>
+            <button
+              onClick={onClose}
+              className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+
+        {/* Contenido */}
+        <div className="flex-1 overflow-y-auto p-6 bg-gray-50">
+          {/* Encabezado de información */}
+          <div className="bg-white border-2 border-gray-300 mb-6">
+            <table className="w-full">
+              <tbody>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold w-1/3">
+                    Título del Trabajo de Grado
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2" colSpan="2">
+                    {rubricaCalificada.tituloTrabajo}
+                  </td>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Código de la Propuesta:
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2">
+                    {rubricaCalificada.codigoPropuesta}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Nombre del Estudiante
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2" colSpan="2">
+                    {nombreEstudiante}
+                  </td>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Código
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2">
+                    {codigoEstudiante}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Nombre del Evaluador
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2">
+                    {rubricaCalificada.nombreEvaluador}
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2"></td>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Fecha de Evaluación
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2">
+                    {rubricaCalificada.fechaEvaluacion}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold" colSpan="3">
+                    Documento de Identidad
+                  </td>
+                  <td className="border border-gray-300 bg-gray-200 px-4 py-2 font-semibold">
+                    Nota final
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2 font-bold text-lg text-green-600">
+                    {rubricaCalificada.notaFinal}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Tabla de criterios */}
+          <div className="bg-white border-2 border-gray-300">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="bg-yellow-200">
+                  <th
+                    className="border border-gray-800 px-3 py-2 text-left font-bold text-sm"
+                    rowSpan="2"
+                  >
+                    CRITERIOS DE EVALUACIÓN CALIDAD DEL PROYECTO
+                  </th>
+                  <th
+                    className="border border-gray-800 px-3 py-2 text-center font-bold text-sm"
+                    colSpan="3"
+                  >
+                    TABLA DE PUNTUACIÓN
+                  </th>
+                  <th
+                    className="border border-gray-800 px-3 py-2 text-center font-bold text-sm bg-blue-300"
+                    colSpan="2"
+                  >
+                    TABLA DE PUNTUACIÓN
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-sm">
+                    Puntaje
+                  </th>
+                </tr>
+                <tr className="bg-yellow-200">
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Regular
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Estándar
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Sobresaliente
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs bg-blue-300">
+                    Calificación, cada numeral de 0 a 5
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs bg-blue-300">
+                    Observaciones
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Porcentaje de cada numeral
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rubricaCalificada.categorias.map((categoria) => (
+                  <React.Fragment key={categoria.id}>
+                    {/* Fila de título de categoría */}
+                    <tr className={categoria.color}>
+                      <td
+                        className="border border-gray-800 px-3 py-3 font-bold text-sm"
+                        colSpan="7"
+                      >
+                        {categoria.id}. {categoria.nombre}
+                        <span className="float-right">{categoria.totalPuntos}</span>
+                      </td>
+                    </tr>
+
+                    {/* Filas de criterios */}
+                    {categoria.criterios.map((criterio, index) => (
+                      <tr key={index} className={categoria.color}>
+                        <td className="border border-gray-800 px-3 py-2 text-sm align-top">
+                          {criterio.pregunta}
+                        </td>
+                        {/* Regular */}
+                        <td className="border border-gray-800 px-3 py-2 text-xs align-top">
+                          <strong>0 puntos.</strong>
+                          <br />
+                          No cumple con el criterio establecido.
+                        </td>
+                        {/* Estándar */}
+                        <td className="border border-gray-800 px-3 py-2 text-xs align-top">
+                          <strong>1-3 puntos.</strong>
+                          <br />
+                          Cumple parcialmente con el criterio.
+                        </td>
+                        {/* Sobresaliente */}
+                        <td className="border border-gray-800 px-3 py-2 text-xs align-top">
+                          <strong>4-5 puntos.</strong>
+                          <br />
+                          Cumple completamente con el criterio de manera excelente.
+                        </td>
+                        {/* Calificación obtenida */}
+                        <td className="border border-gray-800 px-3 py-2 text-center align-middle">
+                          <span className="text-2xl font-bold text-blue-600">
+                            {criterio.calificacion}
+                          </span>
+                        </td>
+                        {/* Observaciones */}
+                        <td className="border border-gray-800 px-3 py-2 text-xs align-top">
+                          {criterio.observacion}
+                        </td>
+                        {/* Porcentaje */}
+                        <td className="border border-gray-800 px-3 py-2 text-center align-middle">
+                          {criterio.porcentaje}
+                        </td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+
+                {/* Fila de total */}
+                <tr className="bg-gray-300 font-bold">
+                  <td className="border border-gray-800 px-3 py-3 text-right" colSpan="6">
+                    TOTAL RÚBRICA:
+                  </td>
+                  <td className="border border-gray-800 px-3 py-3 text-center text-lg">
+                    {calcularTotalObtenido()}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="bg-gray-100 px-6 py-4 flex justify-end space-x-3 border-t">
+          <button
+            onClick={onClose}
+            className="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors font-medium"
+          >
+            Cerrar
+          </button>
+          <button
+            onClick={() => window.print()}
+            className="flex items-center space-x-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+          >
+            <Download className="w-4 h-4" />
+            <span>Descargar PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/estudiante/EvaluacionesRecientes.jsx">
+import React, { useState } from "react";
+import { CheckCircle, Clock, Eye } from "lucide-react";
+import DetalleRubricaEstudiante from "./DetalleRubricaEstudiante";
+
+export default function EvaluacionesRecientes() {
+  const [evaluacionSeleccionada, setEvaluacionSeleccionada] = useState(null);
+  const [mostrarDetalle, setMostrarDetalle] = useState(false);
+
+  const evaluaciones = [
+    {
+      id: "eval1",
+      nombre: "Evaluación TG",
+      curso: "Trabajo de Grado",
+      fecha: "15/Oct",
+      calificacion: "4.5/5.0",
+      notaNumerica: 4.5,
+      estado: "Calificada",
+      color: "bg-green-500",
+      icon: CheckCircle,
+      tieneDetalle: true,
+    },
+    {
+      id: "eval2",
+      nombre: "Proyecto Integrador",
+      curso: "Proyecto",
+      fecha: "20/Oct",
+      calificacion: "4.0/5.0",
+      notaNumerica: 4.0,
+      estado: "Calificada",
+      color: "bg-green-500",
+      icon: CheckCircle,
+      tieneDetalle: true,
+    },
+    {
+      id: "eval3",
+      nombre: "Evaluación Parcial",
+      curso: "Base de Datos",
+      fecha: "25/Oct",
+      calificacion: "—",
+      notaNumerica: 0,
+      estado: "Pendiente",
+      color: "bg-orange-500",
+      icon: Clock,
+      tieneDetalle: false,
+    },
+  ];
+
+  const handleVerDetalle = (evaluacion) => {
+    setEvaluacionSeleccionada(evaluacion);
+    setMostrarDetalle(true);
+  };
+
+  return (
+    <>
+      <div className="bg-white rounded-lg shadow p-6">
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">
+          📋 Mis Evaluaciones Recientes
+        </h2>
+
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="border-b">
+              <tr className="text-left text-sm text-gray-600">
+                <th className="pb-3">Evaluación</th>
+                <th className="pb-3">Curso</th>
+                <th className="pb-3">Fecha</th>
+                <th className="pb-3">Calificación</th>
+                <th className="pb-3">Estado</th>
+                <th className="pb-3">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {evaluaciones.map((evaluacion, index) => {
+                const Icon = evaluacion.icon;
+                return (
+                  <tr key={index} className="border-b hover:bg-gray-50">
+                    <td className="py-3 text-sm font-medium">{evaluacion.nombre}</td>
+                    <td className="py-3 text-sm text-gray-600">{evaluacion.curso}</td>
+                    <td className="py-3 text-sm text-gray-600">{evaluacion.fecha}</td>
+                    <td className="py-3 text-sm font-semibold text-blue-600">
+                      {evaluacion.calificacion}
+                    </td>
+                    <td className="py-3">
+                      <span
+                        className={`${evaluacion.color} text-white text-xs px-3 py-1 rounded-full flex items-center space-x-1 w-fit`}
+                      >
+                        <Icon className="w-3 h-3" />
+                        <span>{evaluacion.estado}</span>
+                      </span>
+                    </td>
+                    <td className="py-3">
+                      {evaluacion.tieneDetalle && (
+                        <button
+                          onClick={() => handleVerDetalle(evaluacion)}
+                          className="flex items-center space-x-1 bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700 transition-colors text-xs"
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span>Ver Rúbrica</span>
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {mostrarDetalle && (
+        <DetalleRubricaEstudiante
+          evaluacion={evaluacionSeleccionada}
+          onClose={() => setMostrarDetalle(false)}
+        />
+      )}
+    </>
+  );
+}
+</file>
+
+<file path="src/components/estudiante/ProximasEvaluaciones.jsx">
+import React from "react";
+import { Calendar, Clock } from "lucide-react";
+
+export default function ProximasEvaluaciones() {
+  const evaluaciones = [
+    {
+      fecha: "28 Oct",
+      curso: "Metodología",
+      tipo: "En 1 día",
+      color: "bg-red-100 text-red-700",
+    },
+    {
+      fecha: "05 Nov",
+      curso: "Arquitectura",
+      tipo: "En 3 días",
+      color: "bg-orange-100 text-orange-700",
+    },
+  ];
+
+  return (
+    <div className="bg-white rounded-lg shadow p-6">
+      <h2 className="text-lg font-semibold text-gray-800 mb-4">
+        📅 Próximas Evaluaciones
+      </h2>
+
+      <div className="space-y-3">
+        {evaluaciones.map((evaluacion, index) => (
+          <div
+            key={index}
+            className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <div className="flex items-center space-x-4">
+              <div className="text-center">
+                <Calendar className="w-6 h-6 text-blue-600 mx-auto mb-1" />
+                <div className="text-xs font-semibold text-gray-700">
+                  {evaluacion.fecha}
+                </div>
+              </div>
+              <div>
+                <p className="font-semibold text-gray-800">{evaluacion.curso}</p>
+                <p className="text-xs text-gray-600 flex items-center mt-1">
+                  <Clock className="w-3 h-3 mr-1" />
+                  {evaluacion.tipo}
+                </p>
+              </div>
+            </div>
+            <span className={`${evaluacion.color} px-3 py-1 rounded-full text-xs font-semibold`}>
+              Pendiente
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/estudiante/ResumenAcademico.jsx">
+import React from "react";
+import { TrendingUp } from "lucide-react";
+
+export default function ResumenAcademico() {
+  return (
+    <div className="bg-white rounded-lg shadow p-6">
+      <h2 className="text-lg font-semibold text-gray-800 mb-4">
+        📊 Resumen Académico
+      </h2>
+
+      <div className="grid grid-cols-3 gap-6">
+        {/* Promedio General */}
+        <div className="text-center">
+          <div className="text-4xl font-bold text-blue-600 mb-2">4.2</div>
+          <div className="text-sm text-gray-600 mb-2">Promedio General</div>
+          <div className="w-full bg-gray-200 rounded-full h-2">
+            <div
+              className="bg-green-500 h-2 rounded-full"
+              style={{ width: "84%" }}
+            ></div>
+          </div>
+          <div className="text-xs text-gray-500 mt-1">/5.0</div>
+        </div>
+
+        {/* Cursos Activos */}
+        <div className="text-center">
+          <div className="text-4xl font-bold text-blue-600 mb-2">3</div>
+          <div className="text-sm text-gray-600 mb-2">Cursos Activos</div>
+          <div className="w-full bg-gray-200 rounded-full h-2">
+            <div
+              className="bg-blue-500 h-2 rounded-full"
+              style={{ width: "60%" }}
+            ></div>
+          </div>
+          <div className="text-xs text-gray-500 mt-1">Este semestre</div>
+        </div>
+
+        {/* Evaluaciones Completadas */}
+        <div className="text-center">
+          <div className="text-4xl font-bold text-blue-600 mb-2">8</div>
+          <div className="text-sm text-gray-600 mb-2">Evaluaciones Completadas</div>
+          <div className="w-full bg-gray-200 rounded-full h-2">
+            <div
+              className="bg-purple-500 h-2 rounded-full"
+              style={{ width: "80%" }}
+            ></div>
+          </div>
+          <div className="text-xs text-gray-500 mt-1">/10 total</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/Login.jsx">
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { Mail, Lock } from "lucide-react";
+import logo from "../assets/Ucatolica.png";
+
+export default function Login() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    console.log("Intentando login con:", email, password);
+    
+    // Credenciales Administrador
+    if (email.toLowerCase().trim() === "admin@ucatolica.edu.co" && password.trim() === "admin123") {
+      console.log("✅ Login Admin exitoso");
+      localStorage.setItem('userType', 'admin');
+      localStorage.setItem('userName', 'Administrador');
+      navigate("/admin");
+      return;
+    }
+    
+    // Credenciales Docente
+    if (email.toLowerCase().trim() === "correo@ucatolica.edu.co" && password.trim() === "123456") {
+      console.log("✅ Login Docente exitoso");
+      localStorage.setItem('userType', 'docente');
+      localStorage.setItem('userName', 'Prof. Carlos López');
+      navigate("/dashboard");
+      return;
+    } 
+    
+    // Credenciales Estudiante
+    if (email.toLowerCase().trim() === "estudiante@ucatolica.edu.co" && password.trim() === "123456") {
+      console.log("✅ Login Estudiante exitoso");
+      localStorage.setItem('userType', 'estudiante');
+      localStorage.setItem('userName', 'Juan Pérez');
+      localStorage.setItem('userCode', '2020114001');
+      navigate("/portal-estudiante");
+      return;
+    }
+    
+    console.log("❌ Credenciales incorrectas");
+    alert("Credenciales incorrectas ❌\nVerifica tu email y contraseña");
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 to-blue-700 text-white">
+      
+      <div className="text-center mb-8">
+        <img 
+          src={logo} 
+          alt="Logo UCatólica" 
+          className="w-45 h-20 mx-auto mb-3" 
+        />
+        <h1 className="text-2xl font-bold uppercase">
+          Universidad Católica de Colombia
+        </h1>
+        <p className="text-sm mt-2 opacity-90">
+          Sistema de Gestión de Rúbricas de Evaluación
+        </p>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white text-gray-800 rounded-xl shadow-lg w-80 p-6"
+      >
+        <h2 className="text-center text-xl font-semibold mb-4">Iniciar Sesión</h2>
+
+        <div className="mb-4">
+          <label className="text-sm font-medium">Correo institucional</label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <Mail className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="email"
+              placeholder="correo@ucatolica.edu.co"
+              className="flex-1 outline-none text-sm"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+            />
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <label className="text-sm font-medium">Contraseña</label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <Lock className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="password"
+              placeholder="••••••••"
+              className="flex-1 outline-none text-sm"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-sm mb-4">
+          <label className="flex items-center space-x-2">
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={() => setRemember(!remember)}
+            />
+            <span>Recordarme</span>
+          </label>
+          <a href="#" className="text-blue-600 hover:underline text-xs">
+            ¿Olvidaste tu contraseña?
+          </a>
+        </div>
+
+        <button
+          type="submit"
+          className="w-full bg-blue-800 text-white py-2 rounded-lg font-medium hover:bg-blue-900 transition-colors"
+        >
+          Iniciar Sesión
+        </button>
+
+        {/* Link a registro */}
+        <div className="mt-4 text-center text-sm">
+          <span className="text-gray-600">¿No tienes una cuenta? </span>
+          <Link to="/registro" className="text-blue-600 hover:underline font-medium">
+            Regístrate aquí
+          </Link>
+        </div>
+
+        <div className="mt-4 p-3 bg-gray-50 rounded-lg text-xs">
+          <p className="font-semibold mb-2 text-gray-700">📋 Credenciales de prueba:</p>
+          <div className="space-y-1 text-gray-600">
+            <p>🔑 <strong>Admin:</strong> admin@ucatolica.edu.co / admin123</p>
+            <p>👨‍🏫 <strong>Docente:</strong> correo@ucatolica.edu.co / 123456</p>
+            <p>👨‍🎓 <strong>Estudiante:</strong> estudiante@ucatolica.edu.co / 123456</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/RegistroExitoso.jsx">
+import React from "react";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import { CheckCircle, ArrowLeft } from "lucide-react";
+import logo from "../assets/Ucatolica.png";
+
+export default function RegistroExitoso() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const email = location.state?.email || "tu correo";
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 to-blue-700 text-white p-4">
+      
+      {/* Logo */}
+      <div className="text-center mb-6">
+        <img 
+          src={logo} 
+          alt="Logo UCatólica" 
+          className="w-45 h-20 mx-auto mb-3" 
+        />
+      </div>
+
+      {/* Card de éxito */}
+      <div className="bg-white text-gray-800 rounded-xl shadow-lg w-full max-w-md p-8">
+        {/* Icono de éxito */}
+        <div className="flex justify-center mb-6">
+          <div className="bg-green-100 rounded-full p-6">
+            <CheckCircle className="w-16 h-16 text-green-600" />
+          </div>
+        </div>
+
+        {/* Mensaje principal */}
+        <h2 className="text-2xl font-bold text-center mb-4 text-gray-800">
+          ¡Registro Exitoso!
+        </h2>
+        
+        <div className="text-center space-y-4 mb-6">
+          <p className="text-gray-700">
+            Tu cuenta ha sido creada exitosamente con el correo:
+          </p>
+          <p className="font-semibold text-blue-600 text-lg">
+            {email}
+          </p>
+        </div>
+
+        {/* Información adicional */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+          <p className="text-sm text-gray-700 mb-2">
+            <strong>📋 Próximos pasos:</strong>
+          </p>
+          <ol className="text-sm text-gray-700 space-y-2 list-decimal list-inside">
+            <li>Tu solicitud está siendo revisada por un administrador</li>
+            <li>Se te asignará un rol (Docente o Estudiante)</li>
+            <li>Recibirás un correo de confirmación</li>
+            <li>Una vez aprobado, podrás iniciar sesión</li>
+          </ol>
+        </div>
+
+        {/* Nota de tiempo */}
+        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+          <p className="text-xs text-gray-700">
+            ⏱️ <strong>Tiempo estimado de aprobación:</strong> 24-48 horas hábiles
+          </p>
+        </div>
+
+        {/* Botón para volver al login */}
+        <Link
+          to="/"
+          className="w-full flex items-center justify-center space-x-2 bg-blue-800 text-white py-3 rounded-lg font-medium hover:bg-blue-900 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Volver al Inicio de Sesión</span>
+        </Link>
+      </div>
+
+      {/* Footer */}
+      <p className="text-white text-sm mt-6 opacity-75">
+        Universidad Católica de Colombia - Sistema de Gestión de Rúbricas
+      </p>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/rubrica/BancoPreguntas.jsx">
+import React, { useState } from "react";
+import { Search, Filter } from "lucide-react";
+import { categorias, preguntas } from "../../data/bancoPreguntasMock";
+import PreguntaCard from "./PreguntaCard";
+
+export default function BancoPreguntas({ onAgregarPregunta, rubrica }) {
+  const [busqueda, setBusqueda] = useState("");
+  const [categoriaFiltro, setCategoriaFiltro] = useState("todas");
+
+  // Obtener IDs de preguntas ya agregadas a la rúbrica
+  const preguntasAgregadas = Object.values(rubrica)
+    .flat()
+    .map((p) => p.id);
+
+  // Filtrar preguntas que NO están en la rúbrica
+  const preguntasDisponibles = preguntas.filter(
+    (pregunta) => !preguntasAgregadas.includes(pregunta.id)
+  );
+
+  // Aplicar filtros de búsqueda y categoría
+  const preguntasFiltradas = preguntasDisponibles.filter((pregunta) => {
+    const coincideBusqueda = pregunta.pregunta
+      .toLowerCase()
+      .includes(busqueda.toLowerCase());
+    const coincideCategoria =
+      categoriaFiltro === "todas" || pregunta.categoria === categoriaFiltro;
+    return coincideBusqueda && coincideCategoria;
+  });
+
+  // Contar preguntas disponibles por categoría
+  const contarPorCategoria = (categoriaId) => {
+    return preguntasDisponibles.filter((p) => p.categoria === categoriaId).length;
+  };
+
+  return (
+    <div className="bg-gray-50 p-6 rounded-lg h-full overflow-y-auto">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl font-bold text-gray-800">📦 Banco de Preguntas</h2>
+        <span className="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold">
+          {preguntasDisponibles.length} disponibles
+        </span>
+      </div>
+
+      {/* Buscador */}
+      <div className="mb-4">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Buscar pregunta..."
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      {/* Filtros por categoría */}
+      <div className="mb-4">
+        <div className="flex items-center space-x-2 mb-2">
+          <Filter className="w-4 h-4 text-gray-600" />
+          <span className="text-sm font-medium text-gray-700">Filtrar por categoría:</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => setCategoriaFiltro("todas")}
+            className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+              categoriaFiltro === "todas"
+                ? "bg-blue-600 text-white"
+                : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
+            }`}
+          >
+            Todas ({preguntasDisponibles.length})
+          </button>
+          {categorias.map((cat) => {
+            const count = contarPorCategoria(cat.id);
+            if (count === 0) return null; // No mostrar categorías sin preguntas disponibles
+            
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setCategoriaFiltro(cat.id)}
+                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                  categoriaFiltro === cat.id
+                    ? "bg-blue-600 text-white"
+                    : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
+                }`}
+              >
+                {cat.icon} {cat.nombre} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Lista de preguntas por categoría */}
+      <div className="space-y-6">
+        {categorias
+          .filter(
+            (cat) =>
+              categoriaFiltro === "todas" || cat.id === categoriaFiltro
+          )
+          .map((categoria) => {
+            const preguntasCategoria = preguntasFiltradas.filter(
+              (p) => p.categoria === categoria.id
+            );
+
+            if (preguntasCategoria.length === 0) return null;
+
+            return (
+              <div key={categoria.id}>
+                <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                  <span className="mr-2">{categoria.icon}</span>
+                  {categoria.nombre} ({preguntasCategoria.length})
+                </h3>
+                {preguntasCategoria.map((pregunta) => (
+                  <PreguntaCard
+                    key={pregunta.id}
+                    pregunta={pregunta}
+                    onAgregar={onAgregarPregunta}
+                  />
+                ))}
+              </div>
+            );
+          })}
+      </div>
+
+      {/* Mensaje cuando no hay preguntas disponibles */}
+      {preguntasFiltradas.length === 0 && preguntasDisponibles.length > 0 && (
+        <div className="text-center py-12">
+          <p className="text-gray-500">No se encontraron preguntas con ese criterio</p>
+        </div>
+      )}
+
+      {/* Mensaje cuando todas las preguntas están agregadas */}
+      {preguntasDisponibles.length === 0 && (
+        <div className="text-center py-12 bg-green-50 rounded-lg border-2 border-green-200">
+          <p className="text-green-700 font-semibold text-lg">🎉 ¡Excelente!</p>
+          <p className="text-green-600 text-sm mt-2">
+            Has agregado todas las preguntas disponibles a tu rúbrica
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/rubrica/CategoriaAccordion.jsx">
+import React, { useState } from "react";
+import { ChevronDown, ChevronUp, Trash2 } from "lucide-react";
+
+export default function CategoriaAccordion({ categoria, preguntas, onEliminarPregunta }) {
+  const [isOpen, setIsOpen] = useState(true);
+
+  const totalPuntos = preguntas.reduce(
+    (sum, p) => sum + p.puntajeSugerido,
+    0
+  );
+
+  return (
+    <div className="bg-white border border-gray-200 rounded-lg mb-3 overflow-hidden">
+      {/* Header del acordeón */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full px-4 py-3 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-between hover:from-blue-100 hover:to-blue-150 transition-colors"
+      >
+        <div className="flex items-center space-x-3">
+          <span className="text-xl">{categoria.icon}</span>
+          <span className="font-semibold text-gray-800">{categoria.nombre}</span>
+          <span className="text-xs bg-blue-600 text-white px-2 py-1 rounded-full">
+            {preguntas.length} preguntas
+          </span>
+        </div>
+        <div className="flex items-center space-x-4">
+          <span className="text-sm font-medium text-gray-700">
+            {totalPuntos} pts
+          </span>
+          {isOpen ? (
+            <ChevronUp className="w-5 h-5 text-gray-600" />
+          ) : (
+            <ChevronDown className="w-5 h-5 text-gray-600" />
+          )}
+        </div>
+      </button>
+
+      {/* Contenido del acordeón */}
+      {isOpen && (
+        <div className="p-4 space-y-2">
+          {preguntas.length === 0 ? (
+            <p className="text-sm text-gray-500 italic text-center py-4">
+              Arrastra preguntas aquí o haz clic en el botón +
+            </p>
+          ) : (
+            preguntas.map((pregunta, index) => (
+              <div
+                key={pregunta.id}
+                className="flex items-start justify-between bg-gray-50 p-3 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors"
+              >
+                <div className="flex-1">
+                  <p className="text-sm text-gray-800 font-medium">
+                    {index + 1}. {pregunta.pregunta}
+                  </p>
+                  <span className="text-xs text-gray-600 mt-1 inline-block">
+                    {pregunta.puntajeSugerido} puntos
+                  </span>
+                </div>
+                <button
+                  onClick={() => onEliminarPregunta(categoria.id, pregunta.id)}
+                  className="text-red-500 hover:text-red-700 ml-2 flex-shrink-0"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/rubrica/ModalPlantillas.jsx">
+import React, { useState } from "react";
+import { X, FileText, CheckCircle, Eye } from "lucide-react";
+import { plantillasPredefinidas } from "../../data/plantillasMock";
+import { preguntas } from "../../data/bancoPreguntasMock";
+
+export default function ModalPlantillas({ isOpen, onClose, onSeleccionar }) {
+  const [plantillaSeleccionada, setPlantillaSeleccionada] = useState(null);
+  const [vistaPrevia, setVistaPrevia] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleUsarPlantilla = (plantilla) => {
+    // Construir la rúbrica a partir de los IDs de preguntas de la plantilla
+    const rubricaConstruida = {};
+    
+    Object.entries(plantilla.preguntas).forEach(([categoriaId, preguntasIds]) => {
+      rubricaConstruida[categoriaId] = preguntasIds
+        .map(id => preguntas.find(p => p.id === id))
+        .filter(Boolean);
+    });
+
+    // Configuración de la rúbrica
+    const config = {
+      nombre: plantilla.nombre,
+      tipo: plantilla.tipo,
+      pesoTotal: plantilla.totalPuntos,
+    };
+
+    onSeleccionar(rubricaConstruida, config);
+    onClose();
+  };
+
+  const handleVerPreview = (plantilla) => {
+    setPlantillaSeleccionada(plantilla);
+    setVistaPrevia(true);
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+        {/* Header */}
+        <div className="bg-[#003366] text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-bold">📚 Galería de Plantillas</h2>
+            <p className="text-sm text-gray-300 mt-1">
+              Selecciona una plantilla predefinida para comenzar
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Contenido */}
+        {!vistaPrevia ? (
+          <div className="flex-1 overflow-y-auto p-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {plantillasPredefinidas.map((plantilla) => (
+                <div
+                  key={plantilla.id}
+                  className="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-lg p-6 hover:border-blue-400 hover:shadow-lg transition-all"
+                >
+                  {/* Icono y título */}
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-center space-x-3">
+                      <span className="text-4xl">{plantilla.icono}</span>
+                      <div>
+                        <h3 className="text-lg font-bold text-gray-800">
+                          {plantilla.nombre}
+                        </h3>
+                        <p className="text-xs text-gray-600 mt-1">
+                          {plantilla.descripcion}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Estadísticas */}
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    <div className="bg-blue-50 rounded-lg p-3 text-center">
+                      <p className="text-2xl font-bold text-blue-600">
+                        {plantilla.categorias}
+                      </p>
+                      <p className="text-xs text-gray-600 mt-1">Categorías</p>
+                    </div>
+                    <div className="bg-green-50 rounded-lg p-3 text-center">
+                      <p className="text-2xl font-bold text-green-600">
+                        {plantilla.totalPreguntas}
+                      </p>
+                      <p className="text-xs text-gray-600 mt-1">Preguntas</p>
+                    </div>
+                    <div className="bg-purple-50 rounded-lg p-3 text-center">
+                      <p className="text-2xl font-bold text-purple-600">
+                        {plantilla.totalPuntos}
+                      </p>
+                      <p className="text-xs text-gray-600 mt-1">Puntos</p>
+                    </div>
+                  </div>
+
+                  {/* Botones de acción */}
+                  <div className="flex space-x-2">
+                    <button
+                      onClick={() => handleVerPreview(plantilla)}
+                      className="flex-1 flex items-center justify-center space-x-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors"
+                    >
+                      <Eye className="w-4 h-4" />
+                      <span className="text-sm font-medium">Preview</span>
+                    </button>
+                    <button
+                      onClick={() => handleUsarPlantilla(plantilla)}
+                      className="flex-1 flex items-center justify-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                      <CheckCircle className="w-4 h-4" />
+                      <span className="text-sm font-medium">Usar</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          // Vista previa de plantilla
+          <div className="flex-1 overflow-y-auto p-6">
+            <button
+              onClick={() => setVistaPrevia(false)}
+              className="mb-4 text-blue-600 hover:text-blue-800 flex items-center space-x-2"
+            >
+              <span>← Volver a plantillas</span>
+            </button>
+
+            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+              <div className="flex items-center space-x-4 mb-6">
+                <span className="text-5xl">{plantillaSeleccionada.icono}</span>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-800">
+                    {plantillaSeleccionada.nombre}
+                  </h3>
+                  <p className="text-gray-600 mt-1">
+                    {plantillaSeleccionada.descripcion}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="font-semibold text-gray-800">
+                  Criterios incluidos:
+                </h4>
+                {Object.entries(plantillaSeleccionada.preguntas).map(
+                  ([categoriaId, preguntasIds]) => {
+                    const preguntasCategoria = preguntasIds
+                      .map(id => preguntas.find(p => p.id === id))
+                      .filter(Boolean);
+
+                    return (
+                      <div key={categoriaId} className="bg-gray-50 rounded-lg p-4">
+                        <h5 className="font-semibold text-gray-700 mb-2 capitalize">
+                          {categoriaId.replace("-", " ")} ({preguntasCategoria.length} preguntas)
+                        </h5>
+                        <ul className="space-y-2">
+                          {preguntasCategoria.map((pregunta, index) => (
+                            <li
+                              key={pregunta.id}
+                              className="text-sm text-gray-600 flex items-start"
+                            >
+                              <span className="text-blue-600 mr-2">•</span>
+                              <span>{pregunta.pregunta}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  }
+                )}
+              </div>
+
+              <button
+                onClick={() => handleUsarPlantilla(plantillaSeleccionada)}
+                className="w-full mt-6 flex items-center justify-center space-x-2 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors"
+              >
+                <CheckCircle className="w-5 h-5" />
+                <span className="font-medium">Usar esta Plantilla</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Footer */}
+        <div className="bg-gray-100 px-6 py-4 border-t">
+          <p className="text-xs text-gray-600 text-center">
+            💡 Consejo: Después de cargar una plantilla, puedes personalizarla
+            agregando o quitando preguntas según necesites.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/rubrica/ModalVistaPrevia.jsx">
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { X, Download, Printer, Play } from "lucide-react";
+import { categorias } from "../../data/bancoPreguntasMock";
+import { generarPDFDesdeHTML } from "../../utils/pdfGenerator";
+
+export default function ModalVistaPrevia({ isOpen, onClose, rubrica, config }) {
+  const navigate = useNavigate();
+
+  if (!isOpen) return null;
+
+  const totalPuntos = Object.values(rubrica).reduce(
+    (total, preguntas) =>
+      total + preguntas.reduce((sum, p) => sum + p.puntajeSugerido, 0),
+    0
+  );
+
+  const categoriasPuntaje = categorias.map((cat) => ({
+    ...cat,
+    preguntas: rubrica[cat.id] || [],
+    totalPuntos: (rubrica[cat.id] || []).reduce(
+      (sum, p) => sum + p.puntajeSugerido,
+      0
+    ),
+  }));
+
+  const handleComenzarEvaluacion = () => {
+    localStorage.setItem('rubricaActual', JSON.stringify({ rubrica, config }));
+    navigate('/calificar');
+  };
+
+  const handleExportarPDF = async () => {
+    const nombreArchivo = `Rubrica_${config.nombre.replace(/\s+/g, '_')}_${new Date().toLocaleDateString('es-CO').replace(/\//g, '-')}.pdf`;
+    
+    const exito = await generarPDFDesdeHTML('rubrica-preview-content', nombreArchivo, 'landscape');
+    
+    if (exito) {
+      alert('✅ PDF generado exitosamente');
+    } else {
+      alert('❌ Error al generar el PDF');
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-2xl w-full max-w-7xl max-h-[90vh] overflow-hidden flex flex-col">
+        {/* Header del Modal */}
+        <div className="bg-[#003366] text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-bold">Vista Previa de Rúbrica</h2>
+            <p className="text-sm text-gray-300 mt-1">
+              {config.nombre || "Sin nombre"} - {config.tipo}
+            </p>
+          </div>
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={() => window.print()}
+              className="flex items-center space-x-2 bg-white text-[#003366] px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              <Printer className="w-4 h-4" />
+              <span className="text-sm font-medium">Imprimir</span>
+            </button>
+            <button
+              onClick={handleExportarPDF}
+              className="flex items-center space-x-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              <span className="text-sm font-medium">Exportar PDF</span>
+            </button>
+            <button
+              onClick={onClose}
+              className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+
+        {/* Contenido del Modal - Con ID para capturar */}
+        <div id="rubrica-preview-content" className="flex-1 overflow-y-auto p-6 bg-gray-50">
+          {/* Encabezado de la Rúbrica */}
+          <div className="bg-white border-2 border-gray-300 mb-6">
+            <table className="w-full">
+              <tbody>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold w-1/3">
+                    Título del Trabajo de Grado
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2" colSpan="2"></td>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Código de la Propuesta:
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2"></td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Nombre del Estudiante
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2" colSpan="2"></td>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Código
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2"></td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Nombre del Evaluador
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2">Nacionalidad</td>
+                  <td className="border border-gray-300 px-4 py-2"></td>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Código de la Propuesta:
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2"></td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 bg-blue-100 px-4 py-2 font-semibold">
+                    Documento de Identidad
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2">Fecha de Evaluación</td>
+                  <td className="border border-gray-300 px-4 py-2"></td>
+                  <td className="border border-gray-300 bg-gray-200 px-4 py-2 font-semibold">
+                    Nota final
+                  </td>
+                  <td className="border border-gray-300 px-4 py-2 font-bold text-lg">
+                    5400x
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Tabla Principal de Criterios */}
+          <div className="bg-white border-2 border-gray-300">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="bg-yellow-200">
+                  <th
+                    className="border border-gray-800 px-3 py-2 text-left font-bold text-sm"
+                    rowSpan="2"
+                  >
+                    CRITERIOS DE EVALUACIÓN CALIDAD DEL PROYECTO
+                  </th>
+                  <th
+                    className="border border-gray-800 px-3 py-2 text-center font-bold text-sm"
+                    colSpan="3"
+                  >
+                    TABLA DE PUNTUACIÓN
+                  </th>
+                  <th
+                    className="border border-gray-800 px-3 py-2 text-center font-bold text-sm bg-blue-300"
+                    colSpan="2"
+                  >
+                    TABLA DE PUNTUACIÓN
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-sm">
+                    Puntaje
+                  </th>
+                </tr>
+                <tr className="bg-yellow-200">
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Regular
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Estándar
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Sobresaliente
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs bg-blue-300">
+                    Calificación, cada numeral de 0 a 5
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs bg-blue-300">
+                    Observaciones
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-xs">
+                    Porcentaje de cada numeral
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {categoriasPuntaje.map((categoria, catIndex) => {
+                  if (categoria.preguntas.length === 0) return null;
+
+                  const bgColor = 
+                    catIndex === 0 ? "bg-yellow-100" :
+                    catIndex === 1 ? "bg-green-100" :
+                    catIndex === 2 ? "bg-blue-100" : "bg-gray-50";
+
+                  const porcentajeCategoria = ((categoria.totalPuntos / totalPuntos) * 100).toFixed(0);
+
+                  return (
+                    <React.Fragment key={categoria.id}>
+                      <tr className={bgColor}>
+                        <td
+                          className="border border-gray-800 px-3 py-3 font-bold text-sm"
+                          colSpan="7"
+                        >
+                          {catIndex + 1}. {categoria.nombre.toUpperCase()}
+                          <span className="float-right">{categoria.totalPuntos}</span>
+                        </td>
+                      </tr>
+
+                      {categoria.preguntas.map((pregunta, pregIndex) => {
+                        const porcentajePregunta = ((pregunta.puntajeSugerido / totalPuntos) * 100).toFixed(0);
+                        
+                        return (
+                          <tr key={pregunta.id} className={bgColor}>
+                            <td className="border border-gray-800 px-3 py-2 text-sm align-top">
+                              {pregunta.pregunta}
+                            </td>
+                            <td className="border border-gray-800 px-3 py-2 text-xs align-top">
+                              <strong>0 puntos.</strong>
+                              <br />
+                              No cumple con el criterio establecido.
+                            </td>
+                            <td className="border border-gray-800 px-3 py-2 text-xs align-top">
+                              <strong>1-3 puntos.</strong>
+                              <br />
+                              Cumple parcialmente con el criterio.
+                            </td>
+                            <td className="border border-gray-800 px-3 py-2 text-xs align-top">
+                              <strong>4-5 puntos.</strong>
+                              <br />
+                              Cumple completamente con el criterio de manera excelente.
+                            </td>
+                            <td className="border border-gray-800 px-3 py-2 text-center align-middle">
+                              {pregunta.puntajeSugerido}
+                            </td>
+                            <td className="border border-gray-800 px-3 py-2 text-xs align-top"></td>
+                            <td className="border border-gray-800 px-3 py-2 text-center align-middle">
+                              {porcentajePregunta}%
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </React.Fragment>
+                  );
+                })}
+
+                <tr className="bg-gray-300 font-bold">
+                  <td className="border border-gray-800 px-3 py-3 text-right" colSpan="6">
+                    TOTAL RÚBRICA:
+                  </td>
+                  <td className="border border-gray-800 px-3 py-3 text-center text-lg">
+                    {totalPuntos}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {totalPuntos !== 100 && (
+            <div className="mt-4 bg-yellow-100 border-l-4 border-yellow-500 p-4">
+              <p className="text-yellow-800 font-semibold">
+                ⚠️ Advertencia: La rúbrica suma {totalPuntos} puntos. Se recomienda que sume exactamente 100 puntos.
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Footer del Modal */}
+        <div className="bg-gray-100 px-6 py-4 flex justify-end space-x-3 border-t">
+          <button
+            onClick={onClose}
+            className="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors font-medium"
+          >
+            Cerrar
+          </button>
+          <button
+            onClick={handleComenzarEvaluacion}
+            className="flex items-center space-x-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+          >
+            <Play className="w-5 h-5" />
+            <span>Comenzar Evaluación</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/rubrica/PanelConfiguracion.jsx">
+import React from "react";
+import { FileText, Award, Calendar } from "lucide-react";
+
+export default function PanelConfiguracion({ config, setConfig }) {
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-lg">
+      <h3 className="text-lg font-bold text-gray-800 mb-4">⚙️ Configuración</h3>
+
+      <div className="space-y-4">
+        {/* Nombre de la rúbrica */}
+        <div>
+          <label className="text-sm font-medium text-gray-700 flex items-center mb-2">
+            <FileText className="w-4 h-4 mr-2" />
+            Nombre de la Rúbrica
+          </label>
+          <input
+            type="text"
+            value={config.nombre}
+            onChange={(e) => setConfig({ ...config, nombre: e.target.value })}
+            placeholder="Ej: Evaluación TG 2025-1"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        {/* Tipo de rúbrica */}
+        <div>
+          <label className="text-sm font-medium text-gray-700 flex items-center mb-2">
+            <Award className="w-4 h-4 mr-2" />
+            Tipo de Evaluación
+          </label>
+          <select
+            value={config.tipo}
+            onChange={(e) => setConfig({ ...config, tipo: e.target.value })}
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="trabajo-grado">Trabajo de Grado</option>
+            <option value="proyecto">Proyecto</option>
+            <option value="examen">Examen</option>
+            <option value="taller">Taller</option>
+            <option value="presentacion">Presentación</option>
+          </select>
+        </div>
+
+        {/* Peso total */}
+        <div>
+          <label className="text-sm font-medium text-gray-700 flex items-center mb-2">
+            <Calendar className="w-4 h-4 mr-2" />
+            Peso Total (puntos)
+          </label>
+          <input
+            type="number"
+            value={config.pesoTotal}
+            onChange={(e) =>
+              setConfig({ ...config, pesoTotal: parseInt(e.target.value) })
+            }
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      {/* Plantillas sugeridas */}
+      <div className="mt-6">
+        <h4 className="text-sm font-semibold text-gray-700 mb-3">
+          📋 Plantillas Sugeridas
+        </h4>
+        <div className="space-y-2">
+          <button className="w-full text-left px-3 py-2 bg-blue-50 hover:bg-blue-100 rounded-lg text-sm text-blue-700 transition-colors">
+            Plantilla Trabajo de Grado
+          </button>
+          <button className="w-full text-left px-3 py-2 bg-green-50 hover:bg-green-100 rounded-lg text-sm text-green-700 transition-colors">
+            Plantilla Proyecto Final
+          </button>
+          <button className="w-full text-left px-3 py-2 bg-purple-50 hover:bg-purple-100 rounded-lg text-sm text-purple-700 transition-colors">
+            Plantilla Exposición Oral
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/rubrica/PreguntaCard.jsx">
+import React from "react";
+import { GripVertical, Plus } from "lucide-react";
+
+export default function PreguntaCard({ pregunta, onAgregar, isDragging }) {
+  const handleDragStart = (e) => {
+    e.dataTransfer.setData("pregunta", JSON.stringify(pregunta));
+    e.dataTransfer.effectAllowed = "copy";
+  };
+
+  return (
+    <div
+      draggable
+      onDragStart={handleDragStart}
+      className={`bg-white border-2 border-gray-200 rounded-lg p-4 mb-3 cursor-move hover:border-blue-400 hover:shadow-md transition-all ${
+        isDragging ? "opacity-50" : ""
+      }`}
+    >
+      <div className="flex items-start justify-between">
+        <div className="flex items-start space-x-2 flex-1">
+          <GripVertical className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
+          <div className="flex-1">
+            <p className="text-sm text-gray-800 font-medium">{pregunta.pregunta}</p>
+            <div className="mt-2 flex items-center space-x-2">
+              <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
+                {pregunta.puntajeSugerido} pts
+              </span>
+            </div>
+          </div>
+        </div>
+        <button
+          onClick={() => onAgregar(pregunta)}
+          className="bg-green-500 text-white p-2 rounded-lg hover:bg-green-600 transition-colors flex-shrink-0 ml-2"
+        >
+          <Plus className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/rubrica/RubricaPreview.jsx">
+import React from "react";
+import { categorias } from "../../data/bancoPreguntasMock";
+import CategoriaAccordion from "./CategoriaAccordion";
+
+export default function RubricaPreview({ rubrica, onEliminarPregunta }) {
+  const totalPuntos = Object.values(rubrica).reduce(
+    (total, preguntas) =>
+      total + preguntas.reduce((sum, p) => sum + p.puntajeSugerido, 0),
+    0
+  );
+
+  const totalPreguntas = Object.values(rubrica).reduce(
+    (total, preguntas) => total + preguntas.length,
+    0
+  );
+
+  const progreso = Math.min((totalPuntos / 100) * 100, 100);
+
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-lg h-full overflow-y-auto">
+      <h2 className="text-xl font-bold text-gray-800 mb-4">
+        📊 Mi Rúbrica (Vista Previa)
+      </h2>
+
+      {/* Indicador de progreso */}
+      <div className="mb-6 bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-lg">
+        <div className="flex justify-between items-center mb-2">
+          <span className="text-sm font-medium text-gray-700">Progreso</span>
+          <span className="text-sm font-bold text-blue-600">{progreso.toFixed(0)}%</span>
+        </div>
+        <div className="w-full bg-gray-200 rounded-full h-3">
+          <div
+            className="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-300"
+            style={{ width: `${progreso}%` }}
+          ></div>
+        </div>
+        <div className="flex justify-between mt-3 text-xs text-gray-600">
+          <span>{totalPreguntas} preguntas agregadas</span>
+          <span>{totalPuntos} / 100 puntos</span>
+        </div>
+      </div>
+
+      {/* Categorías con preguntas */}
+      <div className="space-y-3">
+        {categorias.map((categoria) => (
+          <CategoriaAccordion
+            key={categoria.id}
+            categoria={categoria}
+            preguntas={rubrica[categoria.id] || []}
+            onEliminarPregunta={onEliminarPregunta}
+          />
+        ))}
+      </div>
+
+      {/* Resumen final */}
+      <div className="mt-6 bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg border-2 border-green-300">
+        <div className="flex justify-between items-center">
+          <span className="font-bold text-gray-800">Total Rúbrica:</span>
+          <span className="text-2xl font-bold text-green-600">{totalPuntos} pts</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/data/bancoPreguntasMock.js">
+export const categorias = [
+  { id: "resumen", nombre: "Resumen", icon: "📋" },
+  { id: "introduccion", nombre: "Introducción", icon: "🚀" },
+  { id: "objetivos", nombre: "Objetivos", icon: "🎯" },
+  { id: "marco-teorico", nombre: "Marco Teórico", icon: "📚" },
+  { id: "metodologia", nombre: "Metodología", icon: "🔬" },
+  { id: "bibliografia", nombre: "Bibliografía", icon: "📖" },
+  { id: "presentacion", nombre: "Presentación", icon: "🎨" },
+];
+
+export const preguntas = [
+  // RESUMEN
+  {
+    id: "p1",
+    categoria: "resumen",
+    pregunta: "¿El resumen responde: Qué propone hacer? ¿Cómo? ¿Para qué?",
+    puntajeSugerido: 4,
+  },
+  {
+    id: "p2",
+    categoria: "resumen",
+    pregunta: "¿El resumen es conciso y no excede las 250 palabras?",
+    puntajeSugerido: 3,
+  },
+  {
+    id: "p3",
+    categoria: "resumen",
+    pregunta: "¿Incluye palabras clave relevantes al tema?",
+    puntajeSugerido: 3,
+  },
+
+  // INTRODUCCIÓN
+  {
+    id: "p4",
+    categoria: "introduccion",
+    pregunta: "¿Las palabras claves se explican en el contexto económico del Tesauro de la UNESCO?",
+    puntajeSugerido: 1,
+  },
+  {
+    id: "p5",
+    categoria: "introduccion",
+    pregunta: "¿Se establece el posible impacto económico, social, tecnológico, ambiental y cultural de los resultados?",
+    puntajeSugerido: 2,
+  },
+  {
+    id: "p6",
+    categoria: "introduccion",
+    pregunta: "¿Se enmarca adecuadamente dentro de un contexto específico?",
+    puntajeSugerido: 3,
+  },
+  {
+    id: "p7",
+    categoria: "introduccion",
+    pregunta: "¿Contiene una descripción clara de los antecedentes del problema?",
+    puntajeSugerido: 5,
+  },
+
+  // OBJETIVOS
+  {
+    id: "p8",
+    categoria: "objetivos",
+    pregunta: "¿El objetivo general es claro, medible y alcanzable?",
+    puntajeSugerido: 5,
+  },
+  {
+    id: "p9",
+    categoria: "objetivos",
+    pregunta: "¿Los objetivos específicos están alineados con el objetivo general?",
+    puntajeSugerido: 4,
+  },
+  {
+    id: "p10",
+    categoria: "objetivos",
+    pregunta: "¿Se utilizan verbos en infinitivo correctamente?",
+    puntajeSugerido: 2,
+  },
+
+  // MARCO TEÓRICO
+  {
+    id: "p11",
+    categoria: "marco-teorico",
+    pregunta: "¿Se citan autores relevantes y actualizados (últimos 5 años)?",
+    puntajeSugerido: 4,
+  },
+  {
+    id: "p12",
+    categoria: "marco-teorico",
+    pregunta: "¿Existe coherencia entre los conceptos teóricos presentados?",
+    puntajeSugerido: 5,
+  },
+  {
+    id: "p13",
+    categoria: "marco-teorico",
+    pregunta: "¿Se relaciona la teoría con el problema de investigación?",
+    puntajeSugerido: 6,
+  },
+
+  // METODOLOGÍA
+  {
+    id: "p14",
+    categoria: "metodologia",
+    pregunta: "¿Se describe claramente el tipo de investigación?",
+    puntajeSugerido: 4,
+  },
+  {
+    id: "p15",
+    categoria: "metodologia",
+    pregunta: "¿Se especifica la población y muestra de estudio?",
+    puntajeSugerido: 3,
+  },
+  {
+    id: "p16",
+    categoria: "metodologia",
+    pregunta: "¿Se detallan las técnicas e instrumentos de recolección de datos?",
+    puntajeSugerido: 5,
+  },
+  {
+    id: "p17",
+    categoria: "metodologia",
+    pregunta: "¿Se explica el procedimiento de análisis de datos?",
+    puntajeSugerido: 4,
+  },
+
+  // BIBLIOGRAFÍA
+  {
+    id: "p18",
+    categoria: "bibliografia",
+    pregunta: "¿Las referencias siguen el formato APA correctamente?",
+    puntajeSugerido: 3,
+  },
+  {
+    id: "p19",
+    categoria: "bibliografia",
+    pregunta: "¿Todas las citas en el texto tienen su referencia bibliográfica?",
+    puntajeSugerido: 4,
+  },
+  {
+    id: "p20",
+    categoria: "bibliografia",
+    pregunta: "¿Se incluyen al menos 15 referencias bibliográficas?",
+    puntajeSugerido: 2,
+  },
+
+  // PRESENTACIÓN
+  {
+    id: "p21",
+    categoria: "presentacion",
+    pregunta: "¿El documento cumple con el formato institucional requerido?",
+    puntajeSugerido: 3,
+  },
+  {
+    id: "p22",
+    categoria: "presentacion",
+    pregunta: "¿La redacción es clara y sin errores ortográficos?",
+    puntajeSugerido: 4,
+  },
+  {
+    id: "p23",
+    categoria: "presentacion",
+    pregunta: "¿Las figuras y tablas están correctamente numeradas y referenciadas?",
+    puntajeSugerido: 3,
+  },
+];
+</file>
+
+<file path="src/data/estudiantesMock.js">
+export const estudiantes = [
+  {
+    id: "est1",
+    nombre: "María Fernanda González",
+    codigo: "2020114001",
+    email: "mgonzalez@ucatolica.edu.co",
+    evaluado: false,
+    calificacion: null,
+  },
+  {
+    id: "est2",
+    nombre: "Juan Pablo Rodríguez",
+    codigo: "2020114002",
+    email: "jrodriguez@ucatolica.edu.co",
+    evaluado: false,
+    calificacion: null,
+  },
+  {
+    id: "est3",
+    nombre: "Andrea Carolina Martínez",
+    codigo: "2020114003",
+    email: "amartinez@ucatolica.edu.co",
+    evaluado: false,
+    calificacion: null,
+  },
+  {
+    id: "est4",
+    nombre: "Carlos Andrés Pérez",
+    codigo: "2020114004",
+    email: "cperez@ucatolica.edu.co",
+    evaluado: false,
+    calificacion: null,
+  },
+  {
+    id: "est5",
+    nombre: "Laura Valentina López",
+    codigo: "2020114005",
+    email: "llopez@ucatolica.edu.co",
+    evaluado: false,
+    calificacion: null,
+  },
+];
+
+// Datos mock de rúbricas guardadas
+export const rubricasGuardadas = [
+  {
+    id: "rub1",
+    nombre: "Evaluación TG 2025-1",
+    tipo: "Trabajo de Grado",
+    fechaCreacion: "2025-11-10",
+    estado: "Activa",
+    totalPuntos: 100,
+    estudiantesEvaluados: 2,
+    totalEstudiantes: 5,
+  },
+  {
+    id: "rub2",
+    nombre: "Proyecto Integrador",
+    tipo: "Proyecto",
+    fechaCreacion: "2025-11-05",
+    estado: "Borrador",
+    totalPuntos: 100,
+    estudiantesEvaluados: 0,
+    totalEstudiantes: 5,
+  },
+];
+</file>
+
+<file path="src/data/plantillasMock.js">
+export const plantillasPredefinidas = [
+  {
+    id: "plantilla-tg",
+    nombre: "Trabajo de Grado",
+    descripcion: "Plantilla completa para evaluación de trabajos de grado",
+    icono: "📋",
+    categorias: 7,
+    totalPreguntas: 23,
+    totalPuntos: 100,
+    tipo: "trabajo-grado",
+    preguntas: {
+      "resumen": ["p1", "p2", "p3"],
+      "introduccion": ["p4", "p5", "p6", "p7"],
+      "objetivos": ["p8", "p9", "p10"],
+      "marco-teorico": ["p11", "p12", "p13"],
+      "metodologia": ["p14", "p15", "p16", "p17"],
+      "bibliografia": ["p18", "p19", "p20"],
+      "presentacion": ["p21", "p22", "p23"],
+    },
+  },
+  {
+    id: "plantilla-proyecto",
+    nombre: "Proyecto Final",
+    descripcion: "Evaluación para proyectos de curso o semestre",
+    icono: "📊",
+    categorias: 5,
+    totalPreguntas: 15,
+    totalPuntos: 100,
+    tipo: "proyecto",
+    preguntas: {
+      "resumen": ["p1", "p2"],
+      "introduccion": ["p4", "p5", "p6"],
+      "objetivos": ["p8", "p9", "p10"],
+      "metodologia": ["p14", "p15", "p16"],
+      "presentacion": ["p21", "p22", "p23"],
+    },
+  },
+  {
+    id: "plantilla-exposicion",
+    nombre: "Exposición Oral",
+    descripcion: "Rúbrica para evaluar presentaciones y exposiciones",
+    icono: "🎤",
+    categorias: 4,
+    totalPreguntas: 12,
+    totalPuntos: 100,
+    tipo: "presentacion",
+    preguntas: {
+      "introduccion": ["p4", "p5", "p6"],
+      "objetivos": ["p8", "p9", "p10"],
+      "metodologia": ["p14", "p15", "p16"],
+      "presentacion": ["p21", "p22", "p23"],
+    },
+  },
+  {
+    id: "plantilla-informe",
+    nombre: "Informe Técnico",
+    descripcion: "Para evaluación de informes y reportes técnicos",
+    icono: "📝",
+    categorias: 6,
+    totalPreguntas: 18,
+    totalPuntos: 100,
+    tipo: "trabajo-grado",
+    preguntas: {
+      "resumen": ["p1", "p2", "p3"],
+      "introduccion": ["p4", "p5", "p6"],
+      "marco-teorico": ["p11", "p12", "p13"],
+      "metodologia": ["p14", "p15", "p16"],
+      "bibliografia": ["p18", "p19", "p20"],
+      "presentacion": ["p21", "p22", "p23"],
+    },
+  },
+];
+</file>
+
+<file path="src/data/usuariosMock.js">
+export const docentes = [
+  {
+    id: "doc1",
+    nombre: "Prof. Carlos López",
+    email: "correo@ucatolica.edu.co",
+    documento: "1023456789",
+    especialidad: "Ingeniería de Software",
+    fechaRegistro: "2024-01-15",
+    estado: "Activo",
+    rubricasCreadas: 12,
+  },
+  {
+    id: "doc2",
+    nombre: "Prof. María García",
+    email: "mgarcia@ucatolica.edu.co",
+    documento: "1034567890",
+    especialidad: "Base de Datos",
+    fechaRegistro: "2024-02-20",
+    estado: "Activo",
+    rubricasCreadas: 8,
+  },
+  {
+    id: "doc3",
+    nombre: "Prof. Juan Martínez",
+    email: "jmartinez@ucatolica.edu.co",
+    documento: "1045678901",
+    especialidad: "Redes",
+    fechaRegistro: "2024-03-10",
+    estado: "Activo",
+    rubricasCreadas: 5,
+  },
+];
+
+export const estudiantes = [
+  {
+    id: "est1",
+    nombre: "Juan Pérez",
+    codigo: "2020114001",
+    email: "estudiante@ucatolica.edu.co",
+    programa: "Ingeniería de Sistemas",
+    semestre: 8,
+    promedio: 4.2,
+    evaluaciones: 8,
+    estado: "Activo",
+  },
+  {
+    id: "est2",
+    nombre: "María González",
+    codigo: "2020114002",
+    email: "mgonzalez@ucatolica.edu.co",
+    programa: "Ingeniería de Sistemas",
+    semestre: 8,
+    promedio: 4.5,
+    evaluaciones: 10,
+    estado: "Activo",
+  },
+  {
+    id: "est3",
+    nombre: "Carlos Rodríguez",
+    codigo: "2020114003",
+    email: "crodriguez@ucatolica.edu.co",
+    programa: "Ingeniería de Sistemas",
+    semestre: 7,
+    promedio: 3.8,
+    evaluaciones: 6,
+    estado: "Activo",
+  },
+  {
+    id: "est4",
+    nombre: "Ana Martínez",
+    codigo: "2020114004",
+    email: "amartinez@ucatolica.edu.co",
+    programa: "Ingeniería de Sistemas",
+    semestre: 8,
+    promedio: 4.0,
+    evaluaciones: 9,
+    estado: "Activo",
+  },
+  {
+    id: "est5",
+    nombre: "Laura López",
+    codigo: "2020114005",
+    email: "llopez@ucatolica.edu.co",
+    programa: "Ingeniería de Sistemas",
+    semestre: 9,
+    promedio: 4.3,
+    evaluaciones: 11,
+    estado: "Activo",
+  },
+];
+
+// Usuarios registrados sin rol asignado
+export const usuariosPendientes = [
+  {
+    id: "pend1",
+    nombre: "Pedro Sánchez",
+    email: "psanchez@ucatolica.edu.co",
+    documento: "1056789012",
+    fechaRegistro: "2024-11-10",
+    estado: "Pendiente",
+  },
+  {
+    id: "pend2",
+    nombre: "Sofia Ramírez",
+    email: "sramirez@ucatolica.edu.co",
+    documento: "1067890123",
+    fechaRegistro: "2024-11-11",
+    estado: "Pendiente",
+  },
+  {
+    id: "pend3",
+    nombre: "Diego Torres",
+    email: "dtorres@ucatolica.edu.co",
+    documento: "1078901234",
+    fechaRegistro: "2024-11-12",
+    estado: "Pendiente",
+  },
+];
+
+export const actividadesRecientes = [
+  {
+    id: 1,
+    tipo: "rubrica_creada",
+    usuario: "Prof. Carlos López",
+    accion: "creó una nueva rúbrica",
+    detalle: "Evaluación TG 2025-1",
+    fecha: "Hace 2 horas",
+    icono: "📋",
+  },
+  {
+    id: 2,
+    tipo: "evaluacion_completada",
+    usuario: "Juan Pérez",
+    accion: "completó una evaluación",
+    detalle: "Proyecto Integrador",
+    fecha: "Hace 4 horas",
+    icono: "✅",
+  },
+  {
+    id: 3,
+    tipo: "usuario_registrado",
+    usuario: "Ana Martínez",
+    accion: "se registró en el sistema",
+    detalle: "Estudiante - Código 2020114004",
+    fecha: "Hace 1 día",
+    icono: "👤",
+  },
+  {
+    id: 4,
+    tipo: "rubrica_publicada",
+    usuario: "Prof. María García",
+    accion: "publicó una rúbrica",
+    detalle: "Examen Final Base de Datos",
+    fecha: "Hace 1 día",
+    icono: "📤",
+  },
+  {
+    id: 5,
+    tipo: "calificacion_guardada",
+    usuario: "Prof. Juan Martínez",
+    accion: "guardó calificaciones",
+    detalle: "15 estudiantes evaluados",
+    fecha: "Hace 2 días",
+    icono: "💾",
+  },
+];
+</file>
+
+<file path="src/index.css">
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+</file>
+
+<file path="src/main.jsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+</file>
+
+<file path="src/pages/CrearRubrica.jsx">
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, Save, Eye, Play } from "lucide-react";
+import { categorias } from "../data/bancoPreguntasMock";
+import Header from "../components/dashboard/Header";
+import PanelConfiguracion from "../components/rubrica/PanelConfiguracion";
+import BancoPreguntas from "../components/rubrica/BancoPreguntas";
+import RubricaPreview from "../components/rubrica/RubricaPreview";
+import ModalVistaPrevia from "../components/rubrica/ModalVistaPrevia";
+
+export default function CrearRubrica() {
+  const navigate = useNavigate();
+
+  const [config, setConfig] = useState({
+    nombre: "",
+    tipo: "trabajo-grado",
+    pesoTotal: 100,
+  });
+
+  const [rubrica, setRubrica] = useState(
+    categorias.reduce((acc, cat) => ({ ...acc, [cat.id]: [] }), {})
+  );
+
+  const [mostrarVistaPrevia, setMostrarVistaPrevia] = useState(false);
+
+  // Cargar plantilla si viene del modal
+  useEffect(() => {
+    const plantillaGuardada = localStorage.getItem('plantillaSeleccionada');
+    if (plantillaGuardada) {
+      const { rubrica: rubricaPlantilla, config: configPlantilla } = JSON.parse(plantillaGuardada);
+      
+      // Completar categorías vacías
+      const rubricaCompleta = categorias.reduce((acc, cat) => {
+        acc[cat.id] = rubricaPlantilla[cat.id] || [];
+        return acc;
+      }, {});
+      
+      setRubrica(rubricaCompleta);
+      setConfig(configPlantilla);
+      
+      // Limpiar localStorage
+      localStorage.removeItem('plantillaSeleccionada');
+    }
+  }, []);
+
+  const agregarPregunta = (pregunta) => {
+    setRubrica({
+      ...rubrica,
+      [pregunta.categoria]: [...rubrica[pregunta.categoria], pregunta],
+    });
+  };
+
+  const eliminarPregunta = (categoriaId, preguntaId) => {
+    setRubrica({
+      ...rubrica,
+      [categoriaId]: rubrica[categoriaId].filter((p) => p.id !== preguntaId),
+    });
+  };
+
+  const handleDrop = (e, categoriaId) => {
+    e.preventDefault();
+    const pregunta = JSON.parse(e.dataTransfer.getData("pregunta"));
+    if (pregunta.categoria === categoriaId) {
+      agregarPregunta(pregunta);
+    }
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+  };
+
+  const guardarRubrica = () => {
+    localStorage.setItem('rubricaBorrador', JSON.stringify({ rubrica, config }));
+    alert("Rúbrica guardada como borrador ✅");
+  };
+
+  const comenzarEvaluacion = () => {
+    const totalPreguntas = Object.values(rubrica).reduce(
+      (total, preguntas) => total + preguntas.length,
+      0
+    );
+
+    if (totalPreguntas === 0) {
+      alert("⚠️ Debes agregar al menos una pregunta a la rúbrica");
+      return;
+    }
+
+    if (!config.nombre) {
+      alert("⚠️ Debes darle un nombre a la rúbrica");
+      return;
+    }
+
+    localStorage.setItem('rubricaActual', JSON.stringify({ rubrica, config }));
+    navigate('/calificar');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <Header />
+
+      <div className="bg-white border-b px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span className="font-medium">Volver</span>
+            </button>
+            <div className="text-sm text-gray-500">
+              Dashboard &gt; <span className="text-gray-800 font-medium">Crear Rúbrica</span>
+            </div>
+          </div>
+
+          <div className="flex space-x-3">
+            <button
+              onClick={guardarRubrica}
+              className="flex items-center space-x-2 px-4 py-2 bg-white border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              <Save className="w-4 h-4" />
+              <span>Guardar Borrador</span>
+            </button>
+            <button
+              onClick={() => setMostrarVistaPrevia(true)}
+              className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              <Eye className="w-4 h-4" />
+              <span>Vista Previa</span>
+            </button>
+            <button
+              onClick={comenzarEvaluacion}
+              className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+            >
+              <Play className="w-4 h-4" />
+              <span>Comenzar Evaluación</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 py-6">
+        <h1 className="text-3xl font-bold text-gray-800">
+          🎯 Construye tu Rúbrica
+        </h1>
+        <p className="text-gray-600 mt-1">
+          Arrastra preguntas del banco o haz clic en + para agregarlas
+        </p>
+      </div>
+
+      <div className="px-6 pb-6 grid grid-cols-12 gap-6" style={{ height: "calc(100vh - 280px)" }}>
+        <div className="col-span-3 overflow-y-auto">
+          <PanelConfiguracion config={config} setConfig={setConfig} />
+        </div>
+
+        <div className="col-span-5 overflow-hidden">
+          <BancoPreguntas 
+            onAgregarPregunta={agregarPregunta}
+            rubrica={rubrica}
+          />
+        </div>
+
+        <div
+          className="col-span-4 overflow-hidden"
+          onDrop={(e) => handleDrop(e, null)}
+          onDragOver={handleDragOver}
+        >
+          <RubricaPreview
+            rubrica={rubrica}
+            onEliminarPregunta={eliminarPregunta}
+          />
+        </div>
+      </div>
+
+      <ModalVistaPrevia
+        isOpen={mostrarVistaPrevia}
+        onClose={() => setMostrarVistaPrevia(false)}
+        rubrica={rubrica}
+        config={config}
+      />
+    </div>
+  );
+}
+</file>
+
+<file path="src/pages/DashboardAdmin.jsx">
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Users, GraduationCap, FileText, CheckCircle, LogOut, User } from "lucide-react";
+import logo from "../assets/Ucatolica.png";
+import StatsCard from "../components/admin/StatsCard";
+import ActividadReciente from "../components/admin/ActividadReciente";
+import TablaUsuarios from "../components/admin/TablaUsuarios";
+import TablaUsuariosPendientes from "../components/admin/TablaUsuariosPendientes";
+
+export default function DashboardAdmin() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate('/');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      {/* Header */}
+      <header className="bg-[#003366] text-white px-6 py-4 shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <img src={logo} alt="Logo UCatólica" className="h-10" />
+            <div>
+              <h1 className="text-xl font-bold text-yellow-400">
+                Panel de Administración
+              </h1>
+              <p className="text-xs text-gray-300">
+                Sistema de Gestión de Rúbricas
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <User className="w-5 h-5" />
+              <div className="text-right">
+                <p className="text-sm font-semibold">Administrador</p>
+                <p className="text-xs text-gray-300">Admin del Sistema</p>
+              </div>
+            </div>
+            <button
+              onClick={handleLogout}
+              className="flex items-center space-x-2 bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="text-sm">Salir</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Contenido Principal */}
+      <div className="px-6 py-6 max-w-7xl mx-auto">
+        {/* Saludo */}
+        <div className="mb-6">
+          <h2 className="text-3xl font-bold text-gray-800">
+            Hola, Administrador 👋
+          </h2>
+          <p className="text-gray-600 mt-1">
+            Panel de administración del sistema
+          </p>
+        </div>
+
+        {/* Estadísticas */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+          <StatsCard
+            icon={Users}
+            numero="15"
+            texto="Docentes Activos"
+            color="azul"
+            subTexto="3 registrados este mes"
+          />
+          <StatsCard
+            icon={GraduationCap}
+            numero="120"
+            texto="Estudiantes"
+            color="verde"
+            subTexto="15 nuevos este mes"
+          />
+          <StatsCard
+            icon={FileText}
+            numero="45"
+            texto="Rúbricas Creadas"
+            color="naranja"
+            subTexto="12 activas actualmente"
+          />
+          <StatsCard
+            icon={CheckCircle}
+            numero="230"
+            texto="Evaluaciones"
+            color="morado"
+            subTexto="45 completadas hoy"
+          />
+        </div>
+
+        {/* Usuarios Pendientes */}
+        <div className="mb-6">
+          <TablaUsuariosPendientes />
+        </div>
+
+        {/* Grid de 2 columnas */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          {/* Actividad Reciente */}
+          <div className="lg:col-span-1">
+            <ActividadReciente />
+          </div>
+
+          {/* Tabla de Usuarios */}
+          <div className="lg:col-span-2">
+            <TablaUsuarios />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/pages/DashboardDocente.jsx">
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { FileText, CheckCircle, Users, HourglassIcon, Plus, FileInput } from "lucide-react";
+import Header from "../components/dashboard/Header";
+import Sidebar from "../components/dashboard/Sidebar";
+import StatCard from "../components/dashboard/StatCard";
+import TablaRubricas from "../components/dashboard/TablaRubricas";
+import ModalPlantillas from "../components/rubrica/ModalPlantillas";
+
+export default function DashboardDocente() {
+  const navigate = useNavigate();
+  const [mostrarPlantillas, setMostrarPlantillas] = useState(false);
+
+  const handleSeleccionarPlantilla = (rubrica, config) => {
+    // Guardar la plantilla en localStorage para usarla en CrearRubrica
+    localStorage.setItem('plantillaSeleccionada', JSON.stringify({ rubrica, config }));
+    // Navegar a crear rúbrica
+    navigate('/crear-rubrica');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <Header />
+
+      <div className="flex">
+        <Sidebar />
+
+        <main className="flex-1 p-8">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-gray-800">
+              Bienvenido, Prof. Carlos López
+            </h2>
+            <p className="text-gray-600 mt-1">Panel de Control de Evaluaciones</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <StatCard
+              icon={FileText}
+              numero={12}
+              texto="Rúbricas Creadas"
+              color="azul"
+            />
+            <StatCard
+              icon={CheckCircle}
+              numero={5}
+              texto="Evaluaciones Activas"
+              color="verde"
+            />
+            <StatCard
+              icon={Users}
+              numero={87}
+              texto="Estudiantes"
+              color="azulClaro"
+            />
+            <StatCard
+              icon={HourglassIcon}
+              numero={23}
+              texto="Pendientes"
+              color="naranja"
+            />
+          </div>
+
+          <div className="bg-white rounded-lg shadow p-6 mb-8">
+            <h3 className="text-xl font-semibold mb-4">Gestión de Rúbricas</h3>
+            <div className="flex space-x-4">
+              <button 
+                onClick={() => navigate("/crear-rubrica")}
+                className="bg-[#003366] text-white px-6 py-3 rounded-lg flex items-center space-x-2 hover:bg-blue-900 transition-colors"
+              >
+                <Plus className="w-5 h-5" />
+                <span>Crear Nueva Rúbrica</span>
+              </button>
+              <button 
+                onClick={() => setMostrarPlantillas(true)}
+                className="bg-white border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg flex items-center space-x-2 hover:bg-gray-50 transition-colors"
+              >
+                <FileInput className="w-5 h-5" />
+                <span>Usar Plantilla</span>
+              </button>
+            </div>
+          </div>
+
+          <TablaRubricas />
+        </main>
+      </div>
+
+      <ModalPlantillas
+        isOpen={mostrarPlantillas}
+        onClose={() => setMostrarPlantillas(false)}
+        onSeleccionar={handleSeleccionarPlantilla}
+      />
+    </div>
+  );
+}
+</file>
+
+<file path="src/pages/FormularioCalificacion.jsx">
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, Save } from "lucide-react";
+import Header from "../components/dashboard/Header";
+import { categorias } from "../data/bancoPreguntasMock";
+
+export default function FormularioCalificacion() {
+  const navigate = useNavigate();
+  const [rubricaData, setRubricaData] = useState(null);
+  const [estudiante, setEstudiante] = useState({
+    nombreEstudiante: "",
+    codigoEstudiante: "",
+    tituloTrabajo: "",
+    codigoPropuesta: "",
+    nombreEvaluador: "Prof. Carlos López",
+    nacionalidad: "",
+    documentoIdentidad: "",
+    fechaEvaluacion: new Date().toISOString().split('T')[0]
+  });
+
+  // Estado de calificaciones por pregunta
+  const [calificaciones, setCalificaciones] = useState({});
+  const [observaciones, setObservaciones] = useState({});
+
+  useEffect(() => {
+    // Cargar la rúbrica desde localStorage
+    const rubricaGuardada = localStorage.getItem('rubricaActual');
+    if (rubricaGuardada) {
+      const data = JSON.parse(rubricaGuardada);
+      setRubricaData(data);
+      
+      // Inicializar calificaciones en 0
+      const initialCalificaciones = {};
+      const initialObservaciones = {};
+      Object.values(data.rubrica).flat().forEach(pregunta => {
+        initialCalificaciones[pregunta.id] = 0;
+        initialObservaciones[pregunta.id] = "";
+      });
+      setCalificaciones(initialCalificaciones);
+      setObservaciones(initialObservaciones);
+    } else {
+      alert("No hay rúbrica cargada");
+      navigate('/dashboard');
+    }
+  }, [navigate]);
+
+  if (!rubricaData) return null;
+
+  const { rubrica, config } = rubricaData;
+
+  // Calcular nota total
+  const notaTotal = Object.values(calificaciones).reduce((sum, nota) => sum + parseFloat(nota || 0), 0);
+
+  // Agrupar preguntas por categoría
+  const categoriasPuntaje = categorias.map((cat) => ({
+    ...cat,
+    preguntas: rubrica[cat.id] || [],
+    totalPuntos: (rubrica[cat.id] || []).reduce((sum, p) => sum + p.puntajeSugerido, 0),
+  }));
+
+  const handleChangeCalificacion = (preguntaId, valor) => {
+    setCalificaciones({
+      ...calificaciones,
+      [preguntaId]: parseFloat(valor) || 0,
+    });
+  };
+
+  const handleChangeObservacion = (preguntaId, texto) => {
+    setObservaciones({
+      ...observaciones,
+      [preguntaId]: texto,
+    });
+  };
+
+  const handleGuardar = () => {
+    console.log("Guardando calificación:", {
+      estudiante,
+      calificaciones,
+      observaciones,
+      notaTotal,
+    });
+    alert(`✅ Calificación guardada exitosamente!\nNota Total: ${notaTotal.toFixed(1)}/100`);
+    navigate('/dashboard');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <Header />
+
+      {/* Breadcrumb */}
+      <div className="bg-white border-b px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span className="font-medium">Volver al Dashboard</span>
+            </button>
+            <div className="text-sm text-gray-500">
+              Dashboard &gt; <span className="text-gray-800 font-medium">{config.nombre}</span>
+            </div>
+          </div>
+
+          <button
+            onClick={handleGuardar}
+            className="flex items-center space-x-2 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+          >
+            <Save className="w-5 h-5" />
+            <span>Guardar Calificación</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="px-6 py-6">
+        {/* Formulario de datos del estudiante */}
+        <div className="bg-white rounded-lg shadow p-6 mb-6">
+          <h2 className="text-xl font-bold text-gray-800 mb-4">Datos del Estudiante</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-sm font-medium text-gray-700">Título del Trabajo</label>
+              <input
+                type="text"
+                value={estudiante.tituloTrabajo}
+                onChange={(e) => setEstudiante({...estudiante, tituloTrabajo: e.target.value})}
+                className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700">Código de Propuesta</label>
+              <input
+                type="text"
+                value={estudiante.codigoPropuesta}
+                onChange={(e) => setEstudiante({...estudiante, codigoPropuesta: e.target.value})}
+                className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700">Nombre del Estudiante</label>
+              <input
+                type="text"
+                value={estudiante.nombreEstudiante}
+                onChange={(e) => setEstudiante({...estudiante, nombreEstudiante: e.target.value})}
+                className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700">Código del Estudiante</label>
+              <input
+                type="text"
+                value={estudiante.codigoEstudiante}
+                onChange={(e) => setEstudiante({...estudiante, codigoEstudiante: e.target.value})}
+                className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Nota Total Destacada */}
+        <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 mb-6 text-white">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm opacity-90">Nota Total Acumulada</p>
+              <p className="text-5xl font-bold mt-2">{notaTotal.toFixed(1)}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-sm opacity-90">De un total de</p>
+              <p className="text-3xl font-bold">{Object.values(rubrica).flat().reduce((sum, p) => sum + p.puntajeSugerido, 0)}</p>
+              <p className="text-sm opacity-90">puntos posibles</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Tabla de Calificación */}
+        <div className="bg-white rounded-lg shadow p-6">
+          <h2 className="text-xl font-bold text-gray-800 mb-6">Criterios de Evaluación</h2>
+
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border-2 border-gray-300">
+              <thead>
+                <tr className="bg-yellow-200">
+                  <th className="border border-gray-800 px-3 py-2 text-left font-bold text-sm">
+                    CRITERIO
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-sm w-24">
+                    PUNTAJE MAX
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-sm w-32 bg-blue-200">
+                    CALIFICACIÓN
+                  </th>
+                  <th className="border border-gray-800 px-3 py-2 text-center font-bold text-sm bg-blue-200">
+                    OBSERVACIONES
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {categoriasPuntaje.map((categoria, catIndex) => {
+                  if (categoria.preguntas.length === 0) return null;
+
+                  const bgColor = 
+                    catIndex === 0 ? "bg-yellow-50" :
+                    catIndex === 1 ? "bg-green-50" :
+                    catIndex === 2 ? "bg-blue-50" : "bg-gray-50";
+
+                  return (
+                    <React.Fragment key={categoria.id}>
+                      {/* Fila de categoría */}
+                      <tr className={`${bgColor} border-t-2 border-gray-400`}>
+                        <td
+                          className="border border-gray-800 px-3 py-3 font-bold text-sm"
+                          colSpan="4"
+                        >
+                          {catIndex + 1}. {categoria.nombre.toUpperCase()} ({categoria.totalPuntos} pts)
+                        </td>
+                      </tr>
+
+                      {/* Filas de preguntas */}
+                      {categoria.preguntas.map((pregunta) => (
+                        <tr key={pregunta.id} className={bgColor}>
+                          <td className="border border-gray-800 px-3 py-2 text-sm">
+                            {pregunta.pregunta}
+                          </td>
+                          <td className="border border-gray-800 px-3 py-2 text-center font-semibold">
+                            {pregunta.puntajeSugerido}
+                          </td>
+                          <td className="border border-gray-800 px-3 py-2">
+                            <input
+                              type="number"
+                              min="0"
+                              max={pregunta.puntajeSugerido}
+                              step="0.5"
+                              value={calificaciones[pregunta.id]}
+                              onChange={(e) =>
+                                handleChangeCalificacion(pregunta.id, e.target.value)
+                              }
+                              className="w-full px-3 py-2 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-lg"
+                            />
+                          </td>
+                          <td className="border border-gray-800 px-3 py-2">
+                            <textarea
+                              rows="2"
+                              value={observaciones[pregunta.id]}
+                              onChange={(e) =>
+                                handleChangeObservacion(pregunta.id, e.target.value)
+                              }
+                              className="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                              placeholder="Observaciones..."
+                            ></textarea>
+                          </td>
+                        </tr>
+                      ))}
+                    </React.Fragment>
+                  );
+                })}
+
+                {/* Fila de total */}
+                <tr className="bg-gray-200 font-bold">
+                  <td className="border border-gray-800 px-3 py-4 text-right text-lg" colSpan="2">
+                    NOTA TOTAL:
+                  </td>
+                  <td className="border border-gray-800 px-3 py-4 text-center text-2xl text-blue-600">
+                    {notaTotal.toFixed(1)}
+                  </td>
+                  <td className="border border-gray-800"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/pages/PortalEstudiante.jsx">
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { LogOut, User } from "lucide-react";
+import logo from "../assets/Ucatolica.png";
+import ResumenAcademico from "../components/estudiante/ResumenAcademico";
+import ProximasEvaluaciones from "../components/estudiante/ProximasEvaluaciones";
+import EvaluacionesRecientes from "../components/estudiante/EvaluacionesRecientes";
+import DesempenoPorCurso from "../components/estudiante/DesempenoPorCurso";
+
+export default function PortalEstudiante() {
+  const navigate = useNavigate();
+  const userName = localStorage.getItem('userName') || 'Juan Pérez';
+  const userCode = localStorage.getItem('userCode') || '2020114001';
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate('/');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      {/* Header */}
+      <header className="bg-[#003366] text-white px-6 py-4 shadow-lg">
+        <div className="flex items-center justify-between">
+          {/* Logo y Título */}
+          <div className="flex items-center space-x-4">
+            <img src={logo} alt="Logo UCatólica" className="h-10" />
+            <div>
+              <h1 className="text-xl font-bold text-yellow-400">
+                Portal de Evaluaciones
+              </h1>
+              <p className="text-xs text-gray-300">
+                Universidad Católica de Colombia
+              </p>
+            </div>
+          </div>
+
+          {/* Usuario */}
+          <div className="flex items-center space-x-4">
+            <div className="text-right">
+              <p className="text-sm font-semibold">{userName}</p>
+              <p className="text-xs text-gray-300">Estudiante • {userCode}</p>
+            </div>
+            <div className="bg-white rounded-full p-2">
+              <User className="w-6 h-6 text-[#003366]" />
+            </div>
+            <button
+              onClick={handleLogout}
+              className="flex items-center space-x-2 bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="text-sm">Salir</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Contenido Principal */}
+      <div className="px-6 py-6 max-w-7xl mx-auto">
+        {/* Saludo */}
+        <div className="mb-6">
+          <h2 className="text-3xl font-bold text-gray-800">
+            Hola, {userName.split(' ')[0]} 👋
+          </h2>
+          <p className="text-gray-600 mt-1">
+            Aquí está tu resumen académico
+          </p>
+        </div>
+
+        {/* Resumen Académico */}
+        <div className="mb-6">
+          <ResumenAcademico />
+        </div>
+
+        {/* Grid de 2 columnas */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          {/* Próximas Evaluaciones */}
+          <ProximasEvaluaciones />
+
+          {/* Desempeño y Logros */}
+          <div className="space-y-6">
+            <DesempenoPorCurso />
+          </div>
+        </div>
+
+        {/* Evaluaciones Recientes */}
+        <EvaluacionesRecientes />
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/pages/Registro.jsx">
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { Mail, Lock, User, FileText, Phone, ArrowLeft } from "lucide-react";
+import logo from "../assets/Ucatolica.png";
+
+export default function Registro() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    nombreCompleto: "",
+    email: "",
+    documento: "",
+    telefono: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    // Validar nombre completo
+    if (!formData.nombreCompleto.trim()) {
+      newErrors.nombreCompleto = "El nombre completo es obligatorio";
+    } else if (formData.nombreCompleto.trim().length < 3) {
+      newErrors.nombreCompleto = "El nombre debe tener al menos 3 caracteres";
+    }
+
+    // Validar email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email) {
+      newErrors.email = "El email es obligatorio";
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Email inválido";
+    }
+
+    // Validar documento
+    if (!formData.documento) {
+      newErrors.documento = "El documento es obligatorio";
+    } else if (formData.documento.length < 6) {
+      newErrors.documento = "Documento inválido";
+    }
+
+    // Validar teléfono
+    if (formData.telefono && formData.telefono.length < 7) {
+      newErrors.telefono = "Teléfono inválido";
+    }
+
+    // Validar contraseña
+    if (!formData.password) {
+      newErrors.password = "La contraseña es obligatoria";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "La contraseña debe tener al menos 6 caracteres";
+    }
+
+    // Validar confirmación de contraseña
+    if (formData.password !== formData.confirmPassword) {
+      newErrors.confirmPassword = "Las contraseñas no coinciden";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+    // Limpiar error del campo cuando el usuario escribe
+    if (errors[name]) {
+      setErrors({
+        ...errors,
+        [name]: "",
+      });
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
+
+    setLoading(true);
+
+    // Simular registro (aquí irá la llamada a PocketBase)
+    setTimeout(() => {
+      console.log("Usuario registrado:", formData);
+
+      // Guardar en localStorage temporalmente (para simular)
+      const nuevoUsuario = {
+        id: `pend${Date.now()}`,
+        nombre: formData.nombreCompleto,
+        email: formData.email,
+        documento: formData.documento,
+        telefono: formData.telefono,
+        fechaRegistro: new Date().toISOString().split('T')[0],
+        estado: "Pendiente",
+        rol: "pendiente",
+      };
+
+      // Guardar en localStorage
+      const usuariosPendientes = JSON.parse(localStorage.getItem('usuariosPendientes') || '[]');
+      usuariosPendientes.push(nuevoUsuario);
+      localStorage.setItem('usuariosPendientes', JSON.stringify(usuariosPendientes));
+
+      setLoading(false);
+      
+      // Redirigir a página de éxito
+      navigate('/registro-exitoso', { state: { email: formData.email } });
+    }, 1500);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 to-blue-700 text-white p-4">
+      
+      {/* Logo y título */}
+      <div className="text-center mb-6">
+        <img 
+          src={logo} 
+          alt="Logo UCatólica" 
+          className="w-45 h-20 mx-auto mb-3" 
+        />
+        <h1 className="text-2xl font-bold uppercase">
+          Universidad Católica de Colombia
+        </h1>
+        <p className="text-sm mt-2 opacity-90">
+          Sistema de Gestión de Rúbricas de Evaluación
+        </p>
+      </div>
+
+      {/* Formulario de registro */}
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white text-gray-800 rounded-xl shadow-lg w-full max-w-md p-6"
+      >
+        {/* Header del formulario */}
+        <div className="mb-6">
+          <Link
+            to="/"
+            className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 text-sm mb-4"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Volver al inicio de sesión</span>
+          </Link>
+          <h2 className="text-center text-2xl font-bold">Crear Cuenta</h2>
+          <p className="text-center text-sm text-gray-600 mt-1">
+            Completa el formulario para registrarte
+          </p>
+        </div>
+
+        {/* Nombre Completo */}
+        <div className="mb-4">
+          <label className="text-sm font-medium text-gray-700">
+            Nombre Completo <span className="text-red-500">*</span>
+          </label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <User className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="text"
+              name="nombreCompleto"
+              placeholder="Juan Pérez García"
+              className="flex-1 outline-none text-sm"
+              value={formData.nombreCompleto}
+              onChange={handleChange}
+            />
+          </div>
+          {errors.nombreCompleto && (
+            <p className="text-red-500 text-xs mt-1">{errors.nombreCompleto}</p>
+          )}
+        </div>
+
+        {/* Email */}
+        <div className="mb-4">
+          <label className="text-sm font-medium text-gray-700">
+            Correo Institucional <span className="text-red-500">*</span>
+          </label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <Mail className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="email"
+              name="email"
+              placeholder="correo@ucatolica.edu.co"
+              className="flex-1 outline-none text-sm"
+              value={formData.email}
+              onChange={handleChange}
+            />
+          </div>
+          {errors.email && (
+            <p className="text-red-500 text-xs mt-1">{errors.email}</p>
+          )}
+        </div>
+
+        {/* Documento */}
+        <div className="mb-4">
+          <label className="text-sm font-medium text-gray-700">
+            Documento de Identidad <span className="text-red-500">*</span>
+          </label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <FileText className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="text"
+              name="documento"
+              placeholder="1234567890"
+              className="flex-1 outline-none text-sm"
+              value={formData.documento}
+              onChange={handleChange}
+            />
+          </div>
+          {errors.documento && (
+            <p className="text-red-500 text-xs mt-1">{errors.documento}</p>
+          )}
+        </div>
+
+        {/* Teléfono */}
+        <div className="mb-4">
+          <label className="text-sm font-medium text-gray-700">
+            Teléfono (Opcional)
+          </label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <Phone className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="tel"
+              name="telefono"
+              placeholder="3001234567"
+              className="flex-1 outline-none text-sm"
+              value={formData.telefono}
+              onChange={handleChange}
+            />
+          </div>
+          {errors.telefono && (
+            <p className="text-red-500 text-xs mt-1">{errors.telefono}</p>
+          )}
+        </div>
+
+        {/* Contraseña */}
+        <div className="mb-4">
+          <label className="text-sm font-medium text-gray-700">
+            Contraseña <span className="text-red-500">*</span>
+          </label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <Lock className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="password"
+              name="password"
+              placeholder="••••••••"
+              className="flex-1 outline-none text-sm"
+              value={formData.password}
+              onChange={handleChange}
+            />
+          </div>
+          {errors.password && (
+            <p className="text-red-500 text-xs mt-1">{errors.password}</p>
+          )}
+        </div>
+
+        {/* Confirmar Contraseña */}
+        <div className="mb-6">
+          <label className="text-sm font-medium text-gray-700">
+            Confirmar Contraseña <span className="text-red-500">*</span>
+          </label>
+          <div className="flex items-center border rounded-lg mt-1 p-2">
+            <Lock className="w-4 h-4 mr-2 text-gray-500" />
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="••••••••"
+              className="flex-1 outline-none text-sm"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+            />
+          </div>
+          {errors.confirmPassword && (
+            <p className="text-red-500 text-xs mt-1">{errors.confirmPassword}</p>
+          )}
+        </div>
+
+        {/* Botón de registro */}
+        <button
+          type="submit"
+          disabled={loading}
+          className={`w-full bg-blue-800 text-white py-3 rounded-lg font-medium hover:bg-blue-900 transition-colors ${
+            loading ? "opacity-50 cursor-not-allowed" : ""
+          }`}
+        >
+          {loading ? "Registrando..." : "Crear Cuenta"}
+        </button>
+
+        {/* Link a login */}
+        <div className="mt-4 text-center text-sm">
+          <span className="text-gray-600">¿Ya tienes una cuenta? </span>
+          <Link to="/" className="text-blue-600 hover:underline font-medium">
+            Inicia Sesión
+          </Link>
+        </div>
+
+        {/* Nota informativa */}
+        <div className="mt-4 p-3 bg-blue-50 rounded-lg text-xs text-gray-700">
+          <p className="font-semibold mb-1">ℹ️ Importante:</p>
+          <p>
+            Tu cuenta quedará pendiente de aprobación. Un administrador revisará 
+            tu solicitud y te asignará el rol correspondiente (Docente o Estudiante).
+          </p>
+        </div>
+      </form>
+    </div>
+  );
+}
+</file>
+
+<file path="src/utils/pdfGenerator.js">
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+
+/**
+ * Genera un PDF a partir de un elemento HTML
+ * @param {string} elementId - ID del elemento HTML a convertir
+ * @param {string} fileName - Nombre del archivo PDF
+ * @param {string} orientation - Orientación del PDF ('portrait' o 'landscape')
+ */
+export const generarPDFDesdeHTML = async (elementId, fileName = 'documento.pdf', orientation = 'portrait') => {
+  try {
+    const elemento = document.getElementById(elementId);
+    
+    if (!elemento) {
+      console.error('Elemento no encontrado');
+      return;
+    }
+
+    // Crear canvas del elemento
+    const canvas = await html2canvas(elemento, {
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      backgroundColor: '#ffffff'
+    });
+
+    const imgData = canvas.toDataURL('image/png');
+    
+    // Crear PDF
+    const pdf = new jsPDF({
+      orientation: orientation,
+      unit: 'mm',
+      format: 'a4'
+    });
+
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
+    
+    const imgWidth = pdfWidth;
+    const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+    let heightLeft = imgHeight;
+    let position = 0;
+
+    // Agregar primera página
+    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+    heightLeft -= pdfHeight;
+
+    // Agregar páginas adicionales si es necesario
+    while (heightLeft > 0) {
+      position = heightLeft - imgHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pdfHeight;
+    }
+
+    // Descargar PDF
+    pdf.save(fileName);
+    
+    return true;
+  } catch (error) {
+    console.error('Error al generar PDF:', error);
+    return false;
+  }
+};
+
+/**
+ * Genera un PDF de rúbrica con formato personalizado
+ */
+export const generarPDFRubrica = async (rubrica, config, esCalificada = false, calificaciones = null) => {
+  const nombreArchivo = `${config.nombre.replace(/\s+/g, '_')}_${new Date().toLocaleDateString('es-CO').replace(/\//g, '-')}.pdf`;
+  
+  // Elemento temporal para renderizar
+  const elementoId = esCalificada ? 'rubrica-calificada-print' : 'rubrica-preview-print';
+  
+  return await generarPDFDesdeHTML(elementoId, nombreArchivo, 'landscape');
+};
+
+/**
+ * Abre la ventana de impresión del navegador
+ */
+export const imprimirPagina = () => {
+  window.print();
+};
+</file>
+
+<file path="tailwind.config.js">
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+</file>
+
+</files>
