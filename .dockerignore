@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+Dockerfile
+.dockerignore
+docker-compose.yml
+*.md
+repomix-output.xml
+manual_usuario.pdf
+npm-debug.log*
+.DS_Store
+.env*

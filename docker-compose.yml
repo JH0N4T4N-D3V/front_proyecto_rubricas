@@ -1,0 +1,10 @@
+services:
+  rubricas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rubricas-login:latest
+    container_name: rubricas-login
+    ports:
+      - "8080:80"
+    restart: unless-stopped
